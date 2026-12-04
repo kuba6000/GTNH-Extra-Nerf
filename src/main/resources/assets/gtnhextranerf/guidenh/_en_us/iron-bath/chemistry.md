@@ -17,7 +17,7 @@ navigation:
 
 # Carbon, Calcite and products
 
-The bath accepts ingots and full dusts of the metals below. Magnetic Iron and Magnetic Steel count as Iron and Steel.
+The bath accepts the metals below as ingots or full dusts, including Magnetic Iron and Magnetic Steel, which count as Iron and Steel.
 
 ## Reading C/Fe
 
@@ -39,7 +39,7 @@ For example, 100 Iron Ingots and 1 Coke give <Color color="#CBA6F7">1% C/Fe</Col
 | Pig Iron | &nbsp;<Color color="#CBA6F7">At least 3.5%, below 4.5%</Color> | &nbsp;<Color color="#CBA6F7">4</Color> |
 | Overcarburized Iron | &nbsp;<Color color="#CBA6F7">At least 4.5%</Color> | &nbsp;<Color color="#CBA6F7">4.5</Color> |
 
-Tapped metal carries its reference carbon content, so composition can drift. Larger baths change more slowly.
+Each ingot you tap takes its reference amount of carbon with it. If that differs from the bath's current mix, the metal left behind changes composition, with a smaller change per ingot in a larger bath.
 
 ## Carbon additives
 
@@ -57,7 +57,7 @@ Carbon additives enter the bath directly from the input bus and don't require me
 
 ## Material reference batches
 
-Ratios give **metal ingots : additive items**, using the smallest whole-item balance for each output. Feed large batches within capacity.
+Each ratio gives **metal ingots : additive items** for the smallest batch you can measure in whole items. If the full batch won't fit, feed it a little at a time.
 
 | Product | &nbsp;Coal or Coke | &nbsp;Charcoal | &nbsp;Cactus or Sugar Coke |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ Drain the [slag reserve](operation.md#slag-reserve) to leave room for binding.
 | Cactus Coke | &nbsp;<Color color="#A6E3A1">0.05</Color> | &nbsp;<Color color="#89DCEB">32 mB</Color> |
 | Sugar Coke | &nbsp;<Color color="#A6E3A1">0.05</Color> | &nbsp;<Color color="#89DCEB">32 mB</Color> |
 
-Feed whole Calcite Dusts. Unused binding units remain in the reserve.
+You can feed a whole Calcite Dust even if you only need one binding unit, because the bath keeps the rest for later.
 
 <strong>Metal tapping requires zero unbound impurities.</strong> Keep Calcite stocked and drain slag through a high tap. Cast <Color color="#89DCEB">144 mB</Color> into one Slag Dust in a Fluid Solidifier with circuit <Color color="#89DCEB">1</Color>.
 
@@ -91,4 +91,4 @@ Feed whole Calcite Dusts. Unused binding units remain in the reserve.
 
 Each <Color color="#89DCEB">32 mB of Oxygen</Color> removes <Color color="#CBA6F7">1 carbon unit</Color> when it contacts liquid metal. The flow limit increases by <Color color="#89DCEB">20 mB/s</Color> for every full <Color color="#F9E2AF">60 EU/t</Color> of melting power.
 
-At <Color color="#F9E2AF">120 EU/t</Color>, the limit is <Color color="#89DCEB">40 mB/s</Color>, removing up to <Color color="#CBA6F7">1.25 carbon units per second</Color>. Oxygen keeps flowing at the same rate after carbon runs out.
+At <Color color="#F9E2AF">120 EU/t</Color>, the limit is <Color color="#89DCEB">40 mB/s</Color>, removing up to <Color color="#CBA6F7">1.25 carbon units per second</Color>. If you leave the oxygen supply on after the carbon runs out, oxygen keeps flowing at the same rate.

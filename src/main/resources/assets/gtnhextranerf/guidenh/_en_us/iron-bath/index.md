@@ -19,9 +19,9 @@ navigation:
 
 <ItemImage id="gregtech:gt.blockmachines:32410" />
 
-The LV Electric Iron Bath produces molten Iron, Wrought Iron, Steel, Cast Iron, Pig Iron and Overcarburized Iron. It stores metal, carbon, heat and slag. Composition determines the metal tapped. It is the main early industrial source of Steel. The Primitive Blast Furnace provides a slower way to get started.
+The LV Electric Iron Bath is the main early industrial source of Steel once you're ready to move on from the slower Primitive Blast Furnace. It holds a pool of metal beneath a layer of slag, and the amount of carbon in the metal determines what you can tap: Iron, Wrought Iron, Steel, Cast Iron, Pig Iron or Overcarburized Iron.
 
-The structure is <Color color="#89DCEB">13 blocks wide, 12 high and 7 deep</Color>. The controller sits beside the raised feed conveyor. Leave access for maintenance and pipework.
+The structure is <Color color="#89DCEB">13 blocks wide, 12 high and 7 deep</Color>. When placing the controller beside the raised feed conveyor, leave room for maintenance and pipework.
 
 <GameScene width="420" height="320" interactive={true}>
   <ImportStructureLib controller="gregtech:gt.blockmachines:32410" />
@@ -50,18 +50,16 @@ Start with Cupronickel coils and Steel-Bound Refractory Casings. Wrought Iron-Re
 
 ## Example: making Steel
 
-NEI lists reference recipes. Carbon burns away in a hot bath, so adjust the mixture as you run it.
-
-For Steel:
+NEI gives you starting ratios for each metal, but carbon burns away while the bath is hot, so you may need to adjust the mixture as you go. To make your first batch of Steel:
 
 1. Build with Cupronickel coils, repair maintenance, and install low metal and high slag taps
-2. Connect two LV energy hatches for <Color color="#F9E2AF">120 EU/t</Color> and set taps to <Color color="#BAC2DE">**Stopped**</Color>
-3. Add <Color color="#89DCEB">100 Iron Ingots or Iron Dusts</Color> and <Color color="#89DCEB">1 Calcite Dust</Color>. Wait until fully liquid
+2. For this setup, connect **two** LV energy hatches for <Color color="#F9E2AF">120 EU/t</Color> and set taps to <Color color="#BAC2DE">**Stopped**</Color>
+3. Add <Color color="#89DCEB">100 Iron Ingots or Iron Dusts</Color> and <Color color="#89DCEB">1 Calcite Dust</Color>, then wait for the metal to melt fully
 4. Add <Color color="#89DCEB">1 Coke</Color> to carburize the bath
 5. When the highlighted product band reads Steel, enable the low tap and send molten Steel to a Fluid Solidifier with an Ingot Mold
 
-Check composition in the controller or with output samples. Add carbon to raise it or oxygen to lower it.
+As the bath runs, use the controller or an output sample to check the mixture. If the carbon content is too low, add carbon, or feed oxygen if it's too high.
 
 Wrought Iron is used in Stainless Steel mixtures and reinforced bath casings, Cast Iron in Electrical Steel mixtures, and Pig Iron in Dark Steel mixtures.
 
-Continue with [Carbon, Calcite and products](chemistry.md) or [Power, tapping and automation](operation.md).
+For alloy ratios, see [Carbon, Calcite and products](chemistry.md). To size a power supply or set up an outlet, see [where the power goes](operation.md#where-the-power-goes) and [batch sizes and redstone modes](operation.md#amount-and-redstone-controls).
