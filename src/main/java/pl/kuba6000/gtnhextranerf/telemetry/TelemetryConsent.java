@@ -224,13 +224,16 @@ public final class TelemetryConsent extends WorldSavedData {
                 throw new IOException("The world save is in use elsewhere", failure);
             }
             Files.createDirectories(destination.getParent());
-            temporary = Files.createTempFile(destination.getParent(), ".extranerf-consent-", ".tmp");
+            // Avoid Files.createTempFile's 0600 POSIX mode so MTP/backup readers with normal umask access can read it.
+            temporary = destination.getParent()
+                .resolve(".extranerf-consent-" + UUID.randomUUID() + ".tmp");
             NBTTagCompound data = new NBTTagCompound();
             writeToNBT(data);
             NBTTagCompound root = new NBTTagCompound();
             root.setTag("data", data);
             ByteBuffer bytes = ByteBuffer.wrap(CompressedStreamTools.compress(root));
-            try (FileChannel channel = FileChannel.open(temporary, StandardOpenOption.WRITE)) {
+            try (FileChannel channel = FileChannel
+                .open(temporary, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
                 while (bytes.hasRemaining()) channel.write(bytes);
                 channel.force(true);
             }
@@ -260,10 +263,11 @@ public final class TelemetryConsent extends WorldSavedData {
         if (worldDirectory == null) throw new IOException("The world has no directory for the team ID");
         Path directory = worldDirectory.toPath()
             .toAbsolutePath();
-        Path temporary = Files.createTempFile(directory, ".extranerf-team-id-", ".tmp");
+        Path temporary = directory.resolve(".extranerf-team-id-" + UUID.randomUUID() + ".tmp");
         try {
             ByteBuffer bytes = ByteBuffer.wrap((teamId + "\n").getBytes(StandardCharsets.UTF_8));
-            try (FileChannel channel = FileChannel.open(temporary, StandardOpenOption.WRITE)) {
+            try (FileChannel channel = FileChannel
+                .open(temporary, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
                 while (bytes.hasRemaining()) channel.write(bytes);
                 channel.force(true);
             }
