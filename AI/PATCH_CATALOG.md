@@ -152,7 +152,7 @@ transforms the Cast Iron castings added by `IronBathFurnace`. It selects whole
 recipe families by shape item and output form.
 
 - `REPLACE_SHAPED_RODS_WITH_LONG_RODS` modifies extruded rods and removes extruded
-  bolts and cast rods, bolts and screws. It first adds missing cutting and Lathe
+  bolts and cast bolts and screws. It first adds missing cutting and Lathe
   recipes. Missing long rod cuts use GregTech's `ProcessingStickLong` formula with
   the mass derived from the native extruding time
 - `REPLACE_SHAPED_RINGS_WITH_TUBES` modifies ring recipes and derives tube cutting,
@@ -163,7 +163,7 @@ recipe families by shape item and output form.
 - `REMOVE_SHAPED_TURBINE_BLADES` leaves the Forming Press recipes
 - `REMOVE_EXTRUDED_SHEETS_AND_BLOCKS` removes extruded plates, casings and blocks
   and cast casings
-- `ADD_CASTING_WASTE` changes long rods, fluid pipes and gears
+- `ADD_CASTING_WASTE` changes rods, long rods, fluid pipes and gears
 - `SLOW_EXTRUDED_PIPES` changes extruding times
 
 `BrittleMaterialRecipes` runs next. `MAKE_MATERIALS_BRITTLE` removes extruding by the

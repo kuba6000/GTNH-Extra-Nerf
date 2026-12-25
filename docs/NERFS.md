@@ -776,7 +776,7 @@ every material and to every machine that uses the two recipe maps.
 
 | Part | How it is made |
 | --- | --- |
-| Rod | Extrude or cast a long rod, then cut it into 2 rods |
+| Rod | Cast, or cut a long rod into 2 rods |
 | Bolt | Cut a rod into 4 bolts |
 | Screw | Turn a bolt on a Lathe |
 | Ring | Extrude or cast a tube, then cut it into 4 rings |
@@ -791,7 +791,7 @@ every material and to every machine that uses the two recipe maps.
 - Extruder Shape (Ring) turns 1 ingot into 1 tube instead of 4 rings
 - Mold (Ring) casts a tube
 - The Extruder no longer makes bolts, rotors, gears, small gears, turbine blades, plates, casings and blocks
-- The Fluid Solidifier no longer casts rods, bolts, screws, rotors, turbine blades and casings
+- The Fluid Solidifier no longer casts bolts, screws, rotors, turbine blades and casings
 
 Shapes that also process other items keep those recipes, such as stripping logs
 or making pasta. Hand crafting and the Alloy Smelter still make gears. They are
@@ -813,6 +813,7 @@ material without dust loses it.
 
 | Cast part | Metal | Returned dust |
 | --- | --- | --- |
+| Rod | 88 mB | 1 tiny pile |
 | Long rod, tube | 180 mB | 1 small pile |
 | Tiny pipe | 88 mB | 1 tiny pile |
 | Small pipe, small gear | 180 mB | 1 small pile |

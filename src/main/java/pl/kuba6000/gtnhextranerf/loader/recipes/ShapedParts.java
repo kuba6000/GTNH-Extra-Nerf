@@ -40,7 +40,7 @@ final class ShapedParts {
         machine.removeKnown(removed);
     }
 
-    static void requireMade(RecipeContext recipes, Collection<ItemStack> parts, RecipeMap<?>... machines) {
+    private static void requireMade(RecipeContext recipes, Collection<ItemStack> parts, RecipeMap<?>... machines) {
         List<ItemStack> missing = notMadeBy(recipes, parts, machines);
         if (!missing.isEmpty()) throw new RecipeValidationException("No other machine makes " + names(missing));
     }

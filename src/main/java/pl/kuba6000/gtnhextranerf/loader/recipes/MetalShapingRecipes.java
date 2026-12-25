@@ -3,7 +3,6 @@ package pl.kuba6000.gtnhextranerf.loader.recipes;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.outputs;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.remove;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.removeCraftable;
-import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.requireMade;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.shaped;
 
 import java.util.ArrayList;
@@ -86,7 +85,6 @@ public final class MetalShapingRecipes implements RecipeModule {
         MachineRecipes extruder = recipes.machine(RecipeMaps.extruderRecipes);
         MachineRecipes solidifier = recipes.machine(RecipeMaps.fluidSolidifierRecipes);
         List<GTRecipe> extrudedRods = shaped(extruder, ItemList.Shape_Extruder_Rod, OrePrefixes.stick);
-        List<GTRecipe> castRods = shaped(solidifier, ItemList.Shape_Mold_Rod, OrePrefixes.stick);
         List<GTRecipe> extrudedBolts = cuttableBolts(extruder, ItemList.Shape_Extruder_Bolt);
         List<GTRecipe> castBolts = cuttableBolts(solidifier, ItemList.Shape_Mold_Bolt);
         List<GTRecipe> castScrews = shaped(solidifier, ItemList.Shape_Mold_Screw, OrePrefixes.screw);
@@ -106,15 +104,7 @@ public final class MetalShapingRecipes implements RecipeModule {
                     .duration(Math.max(recipe.mDuration, LONG_ROD_TICKS))
                     .build());
         }
-        requireMade(
-            recipes,
-            outputs(castRods).stream()
-                .map(rod -> part(rod, OrePrefixes.stick, OrePrefixes.stickLong, 1))
-                .collect(Collectors.toList()),
-            RecipeMaps.extruderRecipes,
-            RecipeMaps.fluidSolidifierRecipes);
         remove(recipes, extruder, extrudedBolts, RecipeMaps.cutterRecipes);
-        remove(recipes, solidifier, castRods, RecipeMaps.cutterRecipes);
         remove(recipes, solidifier, castBolts, RecipeMaps.cutterRecipes);
         remove(recipes, solidifier, castScrews, RecipeMaps.latheRecipes);
     }
@@ -337,6 +327,7 @@ public final class MetalShapingRecipes implements RecipeModule {
 
     private static void wasteMetalInMolds(RecipeContext recipes) {
         MachineRecipes solidifier = recipes.machine(RecipeMaps.fluidSolidifierRecipes);
+        wasteMetal(solidifier, ItemList.Shape_Mold_Rod, OrePrefixes.stick);
         wasteMetal(solidifier, ItemList.Shape_Mold_Rod_Long, OrePrefixes.stickLong);
         wasteMetal(solidifier, ItemList.Shape_Mold_Gear, OrePrefixes.gearGt);
         wasteMetal(solidifier, ItemList.Shape_Mold_Gear_Small, OrePrefixes.gearGtSmall);

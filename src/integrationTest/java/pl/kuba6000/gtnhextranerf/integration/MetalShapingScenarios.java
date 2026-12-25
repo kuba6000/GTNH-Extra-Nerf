@@ -59,6 +59,13 @@ public final class MetalShapingScenarios {
             check(extruding(shape, metal) == null, "The Extruder still makes metal with " + shape);
 
         ItemStack smallDust = part(OrePrefixes.dustSmall, metal, 1);
+        casts(
+            ItemList.Shape_Mold_Rod,
+            metal,
+            88,
+            150,
+            part(OrePrefixes.stick, metal, 1),
+            part(OrePrefixes.dustTiny, metal, 1));
         casts(ItemList.Shape_Mold_Rod_Long, metal, 180, 300, part(OrePrefixes.stickLong, metal, 1), smallDust);
         casts(ItemList.Shape_Mold_Ring, metal, 180, 300, tube, smallDust);
         casts(
@@ -100,9 +107,8 @@ public final class MetalShapingScenarios {
         casts(ItemList.Shape_Mold_Gear_Small, metal, 180, 16, part(OrePrefixes.gearGtSmall, metal, 1), smallDust);
         casts(ItemList.Shape_Mold_Plate, metal, 144, 32, part(OrePrefixes.plate, metal, 1));
         casts(ItemList.Shape_Mold_Ingot, metal, 144, 32, part(OrePrefixes.ingot, metal, 1));
-        for (ItemList mold : new ItemList[] { ItemList.Shape_Mold_Rod, ItemList.Shape_Mold_Bolt,
-            ItemList.Shape_Mold_Screw, ItemList.Shape_Mold_Rotor, ItemList.Shape_Mold_Turbine_Blade,
-            ItemList.Shape_Mold_Casing })
+        for (ItemList mold : new ItemList[] { ItemList.Shape_Mold_Bolt, ItemList.Shape_Mold_Screw,
+            ItemList.Shape_Mold_Rotor, ItemList.Shape_Mold_Turbine_Blade, ItemList.Shape_Mold_Casing })
             check(casting(mold, metal, 16000) == null, "The Fluid Solidifier still casts metal with " + mold);
 
         ItemStack[] tubeInput = { tube };
@@ -135,6 +141,7 @@ public final class MetalShapingScenarios {
                 null,
                 part(OrePrefixes.dust, plain, 3));
             requireNoHandForging(helper.getWorld(), metal, true);
+            check(casting(ItemList.Shape_Mold_Rod, plain, 88) != null, plain + " cannot be cast into rods");
             check(casting(ItemList.Shape_Mold_Rod_Long, plain, 180) != null, plain + " cannot be cast into long rods");
         }
         requireNoHandForging(helper.getWorld(), Materials.Titanium, false);
