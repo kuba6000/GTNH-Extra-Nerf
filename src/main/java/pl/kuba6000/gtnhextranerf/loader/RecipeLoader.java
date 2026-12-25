@@ -8,6 +8,7 @@ import pl.kuba6000.gtnhextranerf.loader.recipes.Ae2AssemblyLineRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.Ae2RecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.AluminiumNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.BlastFurnaceNerf;
+import pl.kuba6000.gtnhextranerf.loader.recipes.BrittleMaterialRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.ChemicalAndMiscNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.CoreModRecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.CraftingNerf;
@@ -48,6 +49,7 @@ public final class RecipeLoader {
                     .register(new IronBathAlloyRecipes())
                     .register(new IronBathMetalProcessingRecipes())
                     .register(new MetalShapingRecipes())
+                    .register(new BrittleMaterialRecipes())
                     .run();
         Ae2AssemblyLineRecipes.register();
         refreshCutterDisplay();

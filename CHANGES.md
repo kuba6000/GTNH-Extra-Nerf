@@ -6,9 +6,12 @@ catalog, including exact values and requirements, is
 
 ## Extruder and Fluid Solidifier
 
-- **Existing worlds:** AE2 patterns and automation that extrude or cast rods, bolts, screws, rings or rotors stop working. Encode new patterns for the recipes below.
+- **Existing worlds:** AE2 patterns and automation that extrude or cast rods, bolts, screws, rings, rotors, turbine blades or casings stop working. The same applies to extruding gears, plates and blocks, and to extruding or hammering brittle materials. Encode new patterns for the recipes below.
 - The Extruder and Fluid Solidifier make long rods instead of rods and tubes instead of rings. Rods, bolts and rings are cut, screws are turned and rotors are assembled.
-- Casting long rods, tubes and pipes takes 25% more metal, which returns as dust in a second output slot.
+- The Extruder no longer makes gears, turbine blades, plates, casings and blocks. The Fluid Solidifier no longer casts turbine blades and casings.
+- 22 brittle materials, including Chrome, Neodymium, Iridium and HSS-S, cannot be extruded into rods, tubes, pipes or wire. The Forge Hammer shatters them into dust.
+- The Fluid Solidifier casts Cast Iron fluid pipes.
+- Casting long rods, tubes, pipes and gears takes 25% more metal, which returns as dust in a second output slot.
 - Extruding long rods, tubes and pipes takes 1.5 times as long as melting and casting them.
 
 ## Universal Wireless Terminal

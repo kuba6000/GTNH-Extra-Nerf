@@ -22,8 +22,12 @@ public enum AuditScope implements AuditDefinition {
     REPLACE_SHAPED_RODS_WITH_LONG_RODS(AuditExpectation.atLeast(300, 1, 1000)),
     REPLACE_SHAPED_RINGS_WITH_TUBES(AuditExpectation.atLeast(600, 1200, 0)),
     REMOVE_SHAPED_ROTORS(AuditExpectation.atLeastRemoved(400)),
-    ADD_CASTING_WASTE(AuditExpectation.atLeastModified(600)),
+    REMOVE_EXTRUDED_GEARS(AuditExpectation.atLeastRemoved(450)),
+    REMOVE_SHAPED_TURBINE_BLADES(AuditExpectation.atLeastRemoved(350)),
+    REMOVE_EXTRUDED_SHEETS_AND_BLOCKS(AuditExpectation.atLeastRemoved(1000)),
+    ADD_CASTING_WASTE(AuditExpectation.atLeastModified(900)),
     SLOW_EXTRUDED_PIPES(AuditExpectation.atLeastModified(250)),
+    MAKE_MATERIALS_BRITTLE(AuditExpectation.atLeast(47, 0, 60)),
     ADD_AUTOMATED_MANASTEEL_ROD(AuditExpectation.exact()
         .added(1)
         .build()),
@@ -111,7 +115,7 @@ public enum AuditScope implements AuditDefinition {
         .added(5)
         .build()),
     ADD_IRON_BATH_RECIPES(AuditExpectation.exact()
-        .added(36)
+        .added(41)
         .modified(3)
         .build()),
     MODIFY_IRON_BATH_ALLOY_MIXTURES(modified(10)),

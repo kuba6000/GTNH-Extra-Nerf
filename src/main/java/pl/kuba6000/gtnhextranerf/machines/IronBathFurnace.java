@@ -219,6 +219,12 @@ public final class IronBathFurnace implements RecipeModule {
         addCastIronCasting(recipes, OrePrefixes.round, ItemList.Shape_Mold_Round);
         addCastIronCasting(recipes, OrePrefixes.stickLong, ItemList.Shape_Mold_Rod_Long);
         addCastIronCasting(recipes, OrePrefixes.turbineBlade, ItemList.Shape_Mold_Turbine_Blade);
+        // Iron has no pipe castings to follow
+        addCastIronCasting(recipes, OrePrefixes.pipeTiny, ItemList.Shape_Mold_Pipe_Tiny, Materials.Steel);
+        addCastIronCasting(recipes, OrePrefixes.pipeSmall, ItemList.Shape_Mold_Pipe_Small, Materials.Steel);
+        addCastIronCasting(recipes, OrePrefixes.pipeMedium, ItemList.Shape_Mold_Pipe_Medium, Materials.Steel);
+        addCastIronCasting(recipes, OrePrefixes.pipeLarge, ItemList.Shape_Mold_Pipe_Large, Materials.Steel);
+        addCastIronCasting(recipes, OrePrefixes.pipeHuge, ItemList.Shape_Mold_Pipe_Huge, Materials.Steel);
         cast(
             recipes,
             IronBathMaterials.slag(),
@@ -315,32 +321,36 @@ public final class IronBathFurnace implements RecipeModule {
     }
 
     private static void addCastIronCasting(RecipeContext recipes, OrePrefixes form, ItemList mold) {
+        addCastIronCasting(recipes, form, mold, Materials.Iron);
+    }
+
+    private static void addCastIronCasting(RecipeContext recipes, OrePrefixes form, ItemList mold, Materials model) {
         int amount = (int) (form.getMaterialAmount() * GTRecipeBuilder.INGOTS / GTValues.M);
         ItemStack shape = mold.get(0);
-        ItemStack iron = part(form, Materials.Iron, 1);
+        ItemStack modelPart = part(form, model, 1);
         ItemStack castIron = part(form, Materials.CastIron, 1);
-        var moltenIron = Materials.Iron.getMolten(amount);
+        var moltenModel = model.getMolten(amount);
         var moltenCastIron = Materials.CastIron.getMolten(amount);
         var map = RecipeMaps.fluidSolidifierRecipes;
         var original = map.findRecipeQuery()
             .items(mold.get(1))
-            .fluids(moltenIron)
+            .fluids(moltenModel)
             .voltage(Long.MAX_VALUE)
             .find();
         if (original == null || !RecipeMatch.builder()
             .itemInputs(shape)
-            .fluidInputs(moltenIron)
-            .itemOutputs(iron)
+            .fluidInputs(moltenModel)
+            .itemOutputs(modelPart)
             .build()
             .test(original)) {
-            throw new RecipeValidationException("Missing native Iron casting for " + form);
+            throw new RecipeValidationException("Missing native " + model + " casting for " + form);
         }
         var solidifier = recipes.machine(map);
         solidifier.addCopyOne(
             original,
             RecipeChange.builder()
-                .replaceFluidInput(moltenIron, moltenCastIron)
-                .replaceItemOutput(iron, castIron)
+                .replaceFluidInput(moltenModel, moltenCastIron)
+                .replaceItemOutput(modelPart, castIron)
                 .build(),
             RecipeMatch.builder()
                 .itemInputs(shape)

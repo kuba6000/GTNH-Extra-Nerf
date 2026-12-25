@@ -6,7 +6,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -49,7 +53,9 @@ public final class MetalShapingScenarios {
         extrudes(ItemList.Shape_Extruder_Pipe_Medium, metal, 3, 260, part(OrePrefixes.pipeMedium, metal, 1));
         extrudes(ItemList.Shape_Extruder_Pipe_Large, metal, 6, 520, part(OrePrefixes.pipeLarge, metal, 1));
         extrudes(ItemList.Shape_Extruder_Pipe_Huge, metal, 12, 1020, part(OrePrefixes.pipeHuge, metal, 1));
-        for (ItemList shape : new ItemList[] { ItemList.Shape_Extruder_Bolt, ItemList.Shape_Extruder_Rotor })
+        for (ItemList shape : new ItemList[] { ItemList.Shape_Extruder_Bolt, ItemList.Shape_Extruder_Rotor,
+            ItemList.Shape_Extruder_Gear, ItemList.Shape_Extruder_Small_Gear, ItemList.Shape_Extruder_Turbine_Blade,
+            ItemList.Shape_Extruder_Plate, ItemList.Shape_Extruder_Casing, ItemList.Shape_Extruder_Block })
             check(extruding(shape, metal) == null, "The Extruder still makes metal with " + shape);
 
         ItemStack smallDust = part(OrePrefixes.dustSmall, metal, 1);
@@ -84,9 +90,19 @@ public final class MetalShapingScenarios {
             320,
             part(OrePrefixes.pipeHuge, metal, 1),
             part(OrePrefixes.dust, metal, 3));
+        casts(
+            ItemList.Shape_Mold_Gear,
+            metal,
+            720,
+            128,
+            part(OrePrefixes.gearGt, metal, 1),
+            part(OrePrefixes.dust, metal, 1));
+        casts(ItemList.Shape_Mold_Gear_Small, metal, 180, 16, part(OrePrefixes.gearGtSmall, metal, 1), smallDust);
+        casts(ItemList.Shape_Mold_Plate, metal, 144, 32, part(OrePrefixes.plate, metal, 1));
         casts(ItemList.Shape_Mold_Ingot, metal, 144, 32, part(OrePrefixes.ingot, metal, 1));
         for (ItemList mold : new ItemList[] { ItemList.Shape_Mold_Rod, ItemList.Shape_Mold_Bolt,
-            ItemList.Shape_Mold_Screw, ItemList.Shape_Mold_Rotor })
+            ItemList.Shape_Mold_Screw, ItemList.Shape_Mold_Rotor, ItemList.Shape_Mold_Turbine_Blade,
+            ItemList.Shape_Mold_Casing })
             check(casting(mold, metal, 16000) == null, "The Fluid Solidifier still casts metal with " + mold);
 
         ItemStack[] tubeInput = { tube };
@@ -97,6 +113,65 @@ public final class MetalShapingScenarios {
                 && melted.mFluidOutputs[0].amount == 144,
             "A tube does not melt back into one ingot of metal");
         helper.succeed();
+    }
+
+    @GameTest(timeoutTicks = 200)
+    public static void brittleMetalsAreCastInsteadOfForged(GameTestHelper helper) {
+        for (Materials metal : new Materials[] { Materials.Chrome, Materials.CastIron, Materials.Neodymium,
+            Materials.NeodymiumMagnetic, Materials.SamariumMagnetic, Materials.HSSS, Materials.Neutronium }) {
+            for (ItemList shape : new ItemList[] { ItemList.Shape_Extruder_Rod, ItemList.Shape_Extruder_Ring,
+                ItemList.Shape_Extruder_Pipe_Medium, ItemList.Shape_Extruder_Wire })
+                check(extruding(shape, metal) == null, "The Extruder accepts brittle " + metal + " for " + shape);
+            Materials plain = metal == Materials.NeodymiumMagnetic ? Materials.Neodymium
+                : metal == Materials.SamariumMagnetic ? Materials.Samarium : metal;
+            produces(
+                RecipeMaps.hammerRecipes,
+                new ItemStack[] { part(OrePrefixes.stick, metal, 2) },
+                null,
+                part(OrePrefixes.dust, plain, 1));
+            if (metal != Materials.Neutronium) produces(
+                RecipeMaps.hammerRecipes,
+                new ItemStack[] { part(OrePrefixes.ingot, metal, 3) },
+                null,
+                part(OrePrefixes.dust, plain, 3));
+            requireNoHandForging(helper.getWorld(), metal, true);
+            check(casting(ItemList.Shape_Mold_Rod_Long, plain, 180) != null, plain + " cannot be cast into long rods");
+        }
+        requireNoHandForging(helper.getWorld(), Materials.Titanium, false);
+        check(
+            find(RecipeMaps.latheRecipes, new ItemStack[] { part(OrePrefixes.ingot, Materials.Chrome, 1) }, null)
+                != null,
+            "Chrome lost its Lathe fallback");
+        check(
+            extruding(ItemList.Shape_Extruder_File, Materials.Chrome) != null,
+            "The Extruder no longer makes brittle tool heads");
+        for (Materials metal : new Materials[] { Materials.Neodymium, Materials.Samarium }) check(
+            find(RecipeMaps.polarizerRecipes, new ItemStack[] { part(OrePrefixes.stickLong, metal, 1) }, null) != null,
+            metal + " long rods cannot be magnetized");
+        casts(
+            ItemList.Shape_Mold_Pipe_Medium,
+            Materials.CastIron,
+            540,
+            80,
+            part(OrePrefixes.pipeMedium, Materials.CastIron, 1),
+            part(OrePrefixes.dustSmall, Materials.CastIron, 3));
+        helper.succeed();
+    }
+
+    private static void requireNoHandForging(WorldServer world, Materials metal, boolean removed) {
+        InventoryCrafting grid = new InventoryCrafting(new Container() {
+
+            @Override
+            public boolean canInteractWith(EntityPlayer player) {
+                return true;
+            }
+        }, 3, 3);
+        grid.setInventorySlotContents(0, part(OrePrefixes.stick, metal, 1));
+        grid.setInventorySlotContents(1, GTOreDictUnificator.getFirstOre("craftingToolHardHammer", 1));
+        grid.setInventorySlotContents(2, part(OrePrefixes.stick, metal, 1));
+        ItemStack result = CraftingManager.getInstance()
+            .findMatchingRecipe(grid, world);
+        check((result == null) == removed, metal + " rods forge by hand into " + result);
     }
 
     /** Follows every rod and ring back from its shape to the finished part. */

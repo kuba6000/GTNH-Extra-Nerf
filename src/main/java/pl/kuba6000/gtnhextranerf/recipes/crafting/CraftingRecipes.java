@@ -31,6 +31,18 @@ public final class CraftingRecipes {
         editor.removeExactly(definition.target(), 1);
     }
 
+    /** Removes every recipe that matches the definition, for families in which only some members have one. */
+    public void removeAll(CraftingDefinition definition) {
+        editor.removeKnown(editor.select(definition.target()));
+    }
+
+    public boolean makes(ItemStack output) {
+        return !editor.select(
+            recipe -> recipe.output() != null && recipe.output()
+                .isItemEqual(output))
+            .isEmpty();
+    }
+
     public void addOne(CraftingDefinition definition) {
         editor.addOne(definition.create(), definition.target());
     }

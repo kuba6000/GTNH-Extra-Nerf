@@ -781,12 +781,22 @@ every material and to every machine that uses the two recipe maps.
 | Screw | Turn a bolt on a Lathe |
 | Ring | Extrude or cast a tube, then cut it into 4 rings |
 | Rotor | Assemble 4 plates, a ring and molten solder |
+| Gear, small gear | Cast |
+| Turbine blade | Press 3 double plates and 2 screws |
+| Plate | Bend an ingot or cast it |
+| Casing (the small metal part) | Cut a plate into 2 casings |
+| Block | Compress 9 ingots or cast it |
 
 - Extruder Shape (Rod) turns 1 ingot into 1 long rod instead of 2 rods
 - Extruder Shape (Ring) turns 1 ingot into 1 tube instead of 4 rings
 - Mold (Ring) casts a tube
-- The Extruder no longer makes bolts and rotors
-- The Fluid Solidifier no longer casts rods, bolts, screws and rotors
+- The Extruder no longer makes bolts, rotors, gears, small gears, turbine blades, plates, casings and blocks
+- The Fluid Solidifier no longer casts rods, bolts, screws, rotors, turbine blades and casings
+
+Shapes that also process other items keep those recipes, such as stripping logs
+or making pasta. Hand crafting and the Alloy Smelter still make gears. They are
+the only way to make gears from metals that cannot be cast, such as Annealed
+Copper, Carbon and Mu-metal. The Alloy Smelter also still makes casings.
 
 A tube is a new item. Cutting one takes 3 times as long and 3 times as much
 coolant as cutting a long rod of the same material. It macerates into 1 dust and
@@ -805,8 +815,9 @@ material without dust loses it.
 | --- | --- | --- |
 | Long rod, tube | 180 mB | 1 small pile |
 | Tiny pipe | 88 mB | 1 tiny pile |
-| Small pipe | 180 mB | 1 small pile |
+| Small pipe, small gear | 180 mB | 1 small pile |
 | Normal pipe | 540 mB | 3 small piles |
+| Gear | 720 mB | 1 dust |
 | Large pipe | 1,080 mB | 6 small piles |
 | Huge pipe | 2,160 mB | 3 dust |
 
@@ -827,6 +838,31 @@ EU/t is unchanged. A recipe that already took longer keeps its time.
 | Huge pipe | 51 seconds |
 
 Wire and tool heads keep their times.
+
+### Brittle materials
+
+The following materials cannot be extruded into rods, tubes, pipes or wire:
+
+- Chrome, Manganese, Antimony, Bismuth and Cast Iron
+- Neodymium and Samarium, including their magnetic versions
+- Iridium, Osmium, Osmiridium and Ruridit
+- Europium, Americium and Neutronium
+- HSS-S, Naquadah Alloy and Yttrium Barium Cuprate
+- Tungstencarbide, Silicon Carbide, Tantalum Carbide, Zirconium Carbide and
+  Tungsten Titanium Carbide
+
+They have to be cast. The Lathe still turns 1 ingot into 1 rod and 2 small piles
+of dust, and the Extruder still makes their tool heads. The Fluid Solidifier now
+also casts Cast Iron fluid pipes.
+
+The Forge Hammer shatters them:
+
+- 2 rods become 1 dust instead of a long rod
+- 3 ingots become 3 dust instead of 2 plates. Neutronium never had this recipe
+
+Magnetic Neodymium and Magnetic Samarium shatter into plain dust. Two brittle rods
+can no longer be hammered into a long rod by hand. To make a magnetic rod, cast a
+plain one and magnetize it in the Polarizer.
 
 ## Cable assembly
 

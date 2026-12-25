@@ -158,10 +158,21 @@ recipe families by shape item and output form.
 - `REPLACE_SHAPED_RINGS_WITH_TUBES` modifies ring recipes and derives tube cutting,
   maceration and melting from the long rod of the same material
 - `REMOVE_SHAPED_ROTORS` removes extruded and cast rotors
-- `ADD_CASTING_WASTE` changes long rods and fluid pipes
+- `REMOVE_EXTRUDED_GEARS` accepts hand crafting as the only alternative, because a
+  few metals have no molten form in the Fluid Solidifier
+- `REMOVE_SHAPED_TURBINE_BLADES` leaves the Forming Press recipes
+- `REMOVE_EXTRUDED_SHEETS_AND_BLOCKS` removes extruded plates, casings and blocks
+  and cast casings
+- `ADD_CASTING_WASTE` changes long rods, fluid pipes and gears
 - `SLOW_EXTRUDED_PIPES` changes extruding times
 
-A removal fails validation when the replacement machine does not make the same
+`BrittleMaterialRecipes` runs next. `MAKE_MATERIALS_BRITTLE` removes extruding by the
+input ingot's material, changes Forge Hammer outputs to dust in place and removes
+the hand-crafted long rods. `IronBathFurnace` supplies the Cast Iron pipe castings
+that replace extruding.
+
+`ShapedParts` owns recipe selection and safe removal for both modules. A removal
+fails validation when the replacement machine does not make the same
 part. Counts are minimums because the material list differs between pack versions.
 
 `MaterialParts` finds another form of the same material. It prefers GregTech's
@@ -181,7 +192,7 @@ two item outputs in the same way as the Assembling Machine.
 NEI shows cutting recipes from `cutterFakeRecipes`, which dreamcraft builds before
 this mod changes recipes. `RecipeLoader` rebuilds that map after all modules.
 
-`MetalShapingScenarios` checks exact Titanium recipes, follows every shaped part of
+`MetalShapingScenarios` checks exact Titanium and brittle recipes, follows every shaped part of
 every material to its finished form and runs casting and cutting in native machines.
 
 ## Audit conventions
@@ -1592,7 +1603,7 @@ The casting patch changes the three native molten Cast Iron recipes to retain
 Cast Iron in their ingot, nugget and block outputs. It replaces each ordinary
 Iron output in place rather than adding a competing ingot recipe. Native costs
 stay at 144 mB / 32 ticks / 7 EU/t for an ingot, 16 mB / 16 ticks / 4 EU/t for a
-nugget and 1,296 mB / 288 ticks / 7 EU/t for a block. The scope expects 24 added
+nugget and 1,296 mB / 288 ticks / 7 EU/t for a block. The scope expects 41 added
 recipes and three modified recipes. The focused native regression
 `castIronSolidifiesWithoutLosingItsMaterial` checks actual item material identity
 and unique casting recipes for all three forms.

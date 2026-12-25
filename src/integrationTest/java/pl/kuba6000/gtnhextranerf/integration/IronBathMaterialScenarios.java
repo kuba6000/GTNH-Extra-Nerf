@@ -126,12 +126,10 @@ public final class IronBathMaterialScenarios {
             assertCasting(helper, metal, OrePrefixes.ingot, ItemList.Shape_Mold_Ingot, 144);
             assertCasting(helper, metal, OrePrefixes.block, ItemList.Shape_Mold_Block, 1296);
             assertCasting(helper, metal, OrePrefixes.plate, ItemList.Shape_Mold_Plate, 144);
-            assertCasting(helper, metal, OrePrefixes.itemCasing, ItemList.Shape_Mold_Casing, 72);
-            assertCasting(helper, metal, OrePrefixes.gearGt, ItemList.Shape_Mold_Gear, 576);
-            assertCasting(helper, metal, OrePrefixes.gearGtSmall, ItemList.Shape_Mold_Gear_Small, 144);
+            assertCasting(helper, metal, OrePrefixes.gearGt, ItemList.Shape_Mold_Gear, 720);
+            assertCasting(helper, metal, OrePrefixes.gearGtSmall, ItemList.Shape_Mold_Gear_Small, 180);
             assertCasting(helper, metal, OrePrefixes.round, ItemList.Shape_Mold_Round, 16);
             assertCasting(helper, metal, OrePrefixes.stickLong, ItemList.Shape_Mold_Rod_Long, 180);
-            assertCasting(helper, metal, OrePrefixes.turbineBlade, ItemList.Shape_Mold_Turbine_Blade, 864);
         }
         helper.succeed();
     }

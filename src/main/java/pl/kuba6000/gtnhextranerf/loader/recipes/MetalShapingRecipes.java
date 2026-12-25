@@ -1,5 +1,10 @@
 package pl.kuba6000.gtnhextranerf.loader.recipes;
 
+import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.outputs;
+import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.remove;
+import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.removeCraftable;
+import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.shaped;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -69,6 +74,9 @@ public final class MetalShapingRecipes implements RecipeModule {
         // Tube cutting is derived from long rod cutting, so the rods have to be complete first
         registry.register(AuditScope.REPLACE_SHAPED_RINGS_WITH_TUBES, MetalShapingRecipes::cutRings);
         registry.register(AuditScope.REMOVE_SHAPED_ROTORS, MetalShapingRecipes::assembleRotors);
+        registry.register(AuditScope.REMOVE_EXTRUDED_GEARS, MetalShapingRecipes::castGears);
+        registry.register(AuditScope.REMOVE_SHAPED_TURBINE_BLADES, MetalShapingRecipes::pressTurbineBlades);
+        registry.register(AuditScope.REMOVE_EXTRUDED_SHEETS_AND_BLOCKS, MetalShapingRecipes::formSheetsAndBlocks);
         registry.register(AuditScope.ADD_CASTING_WASTE, MetalShapingRecipes::wasteMetalInMolds);
         registry.register(AuditScope.SLOW_EXTRUDED_PIPES, MetalShapingRecipes::slowPipes);
     }
@@ -259,9 +267,71 @@ public final class MetalShapingRecipes implements RecipeModule {
             RecipeMaps.assemblerRecipes);
     }
 
+    private static void castGears(RecipeContext recipes) {
+        MachineRecipes extruder = recipes.machine(RecipeMaps.extruderRecipes);
+        // A few metals, such as Annealed Copper, cannot be cast at all
+        removeCraftable(
+            recipes,
+            extruder,
+            shaped(extruder, ItemList.Shape_Extruder_Gear, OrePrefixes.gearGt),
+            RecipeMaps.fluidSolidifierRecipes);
+        removeCraftable(
+            recipes,
+            extruder,
+            shaped(extruder, ItemList.Shape_Extruder_Small_Gear, OrePrefixes.gearGtSmall),
+            RecipeMaps.fluidSolidifierRecipes);
+    }
+
+    private static void pressTurbineBlades(RecipeContext recipes) {
+        MachineRecipes extruder = recipes.machine(RecipeMaps.extruderRecipes);
+        MachineRecipes solidifier = recipes.machine(RecipeMaps.fluidSolidifierRecipes);
+        remove(
+            recipes,
+            extruder,
+            shaped(extruder, ItemList.Shape_Extruder_Turbine_Blade, OrePrefixes.turbineBlade),
+            RecipeMaps.formingPressRecipes);
+        remove(
+            recipes,
+            solidifier,
+            shaped(solidifier, ItemList.Shape_Mold_Turbine_Blade, OrePrefixes.turbineBlade),
+            RecipeMaps.formingPressRecipes);
+    }
+
+    private static void formSheetsAndBlocks(RecipeContext recipes) {
+        MachineRecipes extruder = recipes.machine(RecipeMaps.extruderRecipes);
+        MachineRecipes solidifier = recipes.machine(RecipeMaps.fluidSolidifierRecipes);
+        // Glass panes and ceramic plates have no bending recipe
+        remove(
+            recipes,
+            extruder,
+            shaped(extruder, ItemList.Shape_Extruder_Plate, OrePrefixes.plate),
+            RecipeMaps.benderRecipes,
+            RecipeMaps.alloySmelterRecipes,
+            RecipeMaps.formingPressRecipes);
+        remove(
+            recipes,
+            extruder,
+            shaped(extruder, ItemList.Shape_Extruder_Casing, OrePrefixes.itemCasing),
+            RecipeMaps.cutterRecipes);
+        remove(
+            recipes,
+            solidifier,
+            shaped(solidifier, ItemList.Shape_Mold_Casing, OrePrefixes.itemCasing),
+            RecipeMaps.cutterRecipes);
+        remove(
+            recipes,
+            extruder,
+            shaped(extruder, ItemList.Shape_Extruder_Block, OrePrefixes.block),
+            RecipeMaps.compressorRecipes,
+            RecipeMaps.alloySmelterRecipes,
+            RecipeMaps.fluidSolidifierRecipes);
+    }
+
     private static void wasteMetalInMolds(RecipeContext recipes) {
         MachineRecipes solidifier = recipes.machine(RecipeMaps.fluidSolidifierRecipes);
         wasteMetal(solidifier, ItemList.Shape_Mold_Rod_Long, OrePrefixes.stickLong);
+        wasteMetal(solidifier, ItemList.Shape_Mold_Gear, OrePrefixes.gearGt);
+        wasteMetal(solidifier, ItemList.Shape_Mold_Gear_Small, OrePrefixes.gearGtSmall);
         for (Pipe pipe : Pipe.values()) wasteMetal(solidifier, pipe.mold, pipe.form);
     }
 
@@ -344,40 +414,9 @@ public final class MetalShapingRecipes implements RecipeModule {
                 && recipe.mFluidInputs[0].isFluidEqual(coolant));
     }
 
-    /** Recipes that use the shape to make this form of a material. Shapes also make a few unrelated items. */
-    private static List<GTRecipe> shaped(MachineRecipes machine, ItemList shape, OrePrefixes form) {
-        return machine.select(
-            recipe -> Tubes.usesShape(recipe, shape) && recipe.mOutputs.length == 1
-                && MaterialParts.isForm(recipe.mOutputs[0], form));
-    }
-
     private static void requireAmount(GTRecipe recipe, int amount) {
         if (recipe.mFluidInputs.length != 1 || recipe.mFluidInputs[0].amount != amount)
             throw new RecipeValidationException("Unexpected casting amount for " + recipe.mOutputs[0].getDisplayName());
-    }
-
-    /** Refuses to remove the last machine recipe for a part. */
-    private static void remove(RecipeContext recipes, MachineRecipes machine, List<GTRecipe> removed,
-        RecipeMap<?> alternative) {
-        Set<GTUtility.ItemId> available = new HashSet<>();
-        for (GTRecipe recipe : recipes.machine(alternative)
-            .select(recipe -> true))
-            for (ItemStack output : recipe.mOutputs) if (output != null) available.add(MaterialParts.id(output));
-        String missing = outputs(removed).stream()
-            .filter(output -> !available.contains(MaterialParts.id(output)))
-            .map(ItemStack::getDisplayName)
-            .collect(Collectors.joining(", "));
-        if (!missing.isEmpty())
-            throw new RecipeValidationException(alternative.unlocalizedName + " does not make " + missing);
-        machine.removeKnown(removed);
-    }
-
-    @SafeVarargs
-    private static Collection<ItemStack> outputs(List<GTRecipe>... families) {
-        Map<GTUtility.ItemId, ItemStack> outputs = new HashMap<>();
-        for (List<GTRecipe> family : families) for (GTRecipe recipe : family)
-            outputs.putIfAbsent(MaterialParts.id(recipe.mOutputs[0]), recipe.mOutputs[0]);
-        return outputs.values();
     }
 
     private static Map<GTUtility.ItemId, List<GTRecipe>> byOnlyItemInput(MachineRecipes machine) {

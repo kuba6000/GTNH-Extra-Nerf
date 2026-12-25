@@ -114,6 +114,8 @@ fence structures and generated energy through the public post-tick API.
 | `.../items/Tubes.java` | Tube items for every ring material. |
 | `.../materials/MaterialParts.java` | Finds other forms of a material across GregTech, BartWorks and GT++. |
 | `.../loader/recipes/MetalShapingRecipes.java` | Extruder and Fluid Solidifier recipes for metal parts. |
+| `.../loader/recipes/BrittleMaterialRecipes.java` | Materials that cannot be extruded or forged. |
+| `.../loader/recipes/ShapedParts.java` | Selects and safely removes recipes that use a shape. |
 | `.../items/MagicnetizedRods.java` | Registered magicnetized motor rods, arcane recipe and crafting remainders. |
 | `.../audit/AuditScope.java` | Typed semantic patch identities, activation conditions and expected statistics. |
 | `.../audit/AuditManager.java` | Scoped exclusive-time/statistic collection, success reporting, final verification and lifecycle cleanup. |
