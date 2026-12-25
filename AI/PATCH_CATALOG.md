@@ -192,6 +192,7 @@ two item outputs in the same way as the Assembling Machine.
 NEI shows cutting recipes from `cutterFakeRecipes`, which dreamcraft builds before
 this mod changes recipes. `RecipeLoader` rebuilds that map after all modules.
 
+`TubeClientScenarios` checks tube icons and names on the client.
 `MetalShapingScenarios` checks exact Titanium and brittle recipes, follows every shaped part of
 every material to its finished form and runs casting and cutting in native machines.
 
