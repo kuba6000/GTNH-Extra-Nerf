@@ -52,13 +52,13 @@ jobs:
           --framework-source build/horizonqa-framework
           --report-dir build/horizonqa/ci
           --timeout-seconds 2400
-      - name: Run isolated loot and quest scenarios
+      - name: Run isolated loot, quest and electrolysis cell scenarios
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: >-
           xvfb-run -a python3 .github/scripts/run_horizon_tests.py
-          --tests gtnhextranerfquesttests,gtnhextranerfloottests
+          --tests gtnhextranerfquesttests,gtnhextranerfloottests,gtnhextranerfcelltests
           --framework-source build/horizonqa-framework
           --report-dir build/horizonqa/isolated
           --timeout-seconds 1200
