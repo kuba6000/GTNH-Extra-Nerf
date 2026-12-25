@@ -159,8 +159,9 @@ final class ElectrolysisCellScene {
     }
 
     /** Drawn deeper than to scale so that the smallest working charge reaches the anodes. */
-    private static int bathRows(int contents) {
+    static int bathRows(int contents) {
         if (contents < ElectrolysisCell.STARTING_CHARGE) return contents * 30 / ElectrolysisCell.STARTING_CHARGE;
-        return Math.min(BATH_ROWS, 28 + contents * 14 / ElectrolysisCell.CAPACITY);
+        // Rounded to the nearest row, so a full bath does not flicker while each used dust is replaced
+        return Math.min(BATH_ROWS, 28 + Math.round(contents * 14f / ElectrolysisCell.CAPACITY));
     }
 }

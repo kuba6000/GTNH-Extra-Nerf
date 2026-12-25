@@ -34,7 +34,10 @@ jobs:
         with:
           validate-wrappers: true
       - name: Install graphics dependencies
-        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 x11-xserver-utils
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 x11-xserver-utils
+          # lwjgl3ify aborts startup without a folder for its desktop entry
+          mkdir -p "$HOME/.local/share"
       - name: Download supported GTNH client
         run: |
           mkdir -p "$HOME/Downloads"
