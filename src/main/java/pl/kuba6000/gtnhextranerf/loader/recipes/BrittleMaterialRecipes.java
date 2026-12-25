@@ -2,8 +2,11 @@ package pl.kuba6000.gtnhextranerf.loader.recipes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import net.minecraft.item.ItemStack;
 
@@ -20,6 +23,7 @@ import pl.kuba6000.gtnhextranerf.recipes.RecipeContext;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeModule;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeRegistry;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeValidationException;
+import pl.kuba6000.gtnhextranerf.recipes.crafting.CraftingDefinition;
 import pl.kuba6000.gtnhextranerf.recipes.crafting.CraftingRecipeBuilder;
 import pl.kuba6000.gtnhextranerf.recipes.machine.MachineRecipes;
 import pl.kuba6000.gtnhextranerf.recipes.machine.RecipeChange;
@@ -59,21 +63,27 @@ public final class BrittleMaterialRecipes implements RecipeModule {
             extruded(extruder, ItemList.Shape_Extruder_Wire, dusts),
             RecipeMaps.wiremillRecipes);
 
-        dusts.forEach((material, dust) -> {
-            shatter(recipes, material, OrePrefixes.stick, OrePrefixes.stickLong, 2, dust, 1);
-            // Neutronium cannot be hammered into plates
-            if (!"Neutronium".equals(material))
-                shatter(recipes, material, OrePrefixes.ingot, OrePrefixes.plate, 3, dust, 3);
-            // Only materials below IV have this recipe
-            recipes.crafting()
-                .removeAll(
-                    CraftingRecipeBuilder.shaped()
-                        .pattern("ShS")
-                        .ingredient('S', OrePrefixes.stick.getName() + material)
-                        .ingredient('h', ToolDictNames.craftingToolHardHammer.name())
-                        .output(part(OrePrefixes.stickLong, material, 1))
-                        .build());
-        });
+        shatter(recipes, dusts, dusts.keySet(), OrePrefixes.stick, OrePrefixes.stickLong, 2, 1);
+        Set<String> platable = new HashSet<>(dusts.keySet());
+        // Neutronium cannot be hammered into plates
+        platable.remove("Neutronium");
+        shatter(recipes, dusts, platable, OrePrefixes.ingot, OrePrefixes.plate, 3, 3);
+        // Only materials below IV have this recipe
+        recipes.crafting()
+            .removeAll(
+                dusts.keySet()
+                    .stream()
+                    .map(BrittleMaterialRecipes::handForgedLongRod)
+                    .collect(Collectors.toList()));
+    }
+
+    private static CraftingDefinition handForgedLongRod(String material) {
+        return CraftingRecipeBuilder.shaped()
+            .pattern("ShS")
+            .ingredient('S', OrePrefixes.stick.getName() + material)
+            .ingredient('h', ToolDictNames.craftingToolHardHammer.name())
+            .output(part(OrePrefixes.stickLong, material, 1))
+            .build();
     }
 
     /** Magnetic metals shatter into plain dust. */
@@ -94,24 +104,29 @@ public final class BrittleMaterialRecipes implements RecipeModule {
         });
     }
 
-    private static void shatter(RecipeContext recipes, String material, OrePrefixes form, OrePrefixes forged,
-        int consumed, ItemStack dust, int amount) {
+    private static void shatter(RecipeContext recipes, Map<String, ItemStack> dusts, Set<String> materials,
+        OrePrefixes form, OrePrefixes forged, int consumed, int amount) {
         MachineRecipes hammer = recipes.machine(RecipeMaps.hammerRecipes);
-        List<GTRecipe> forging = hammer.select(
+        Set<String> missing = new HashSet<>(materials);
+        for (GTRecipe recipe : hammer.select(
             recipe -> recipe.mInputs.length == 1 && recipe.mInputs[0] != null
                 && recipe.mInputs[0].stackSize == consumed
                 && recipe.mOutputs.length == 1
-                && material.equals(MaterialParts.materialName(recipe.mInputs[0], form))
-                && MaterialParts.isForm(recipe.mOutputs[0], forged));
-        if (forging.isEmpty())
-            throw new RecipeValidationException("Missing forging recipe for " + form + " of " + material);
-        ItemStack shards = dust.copy();
-        shards.stackSize = amount;
-        for (GTRecipe recipe : forging) hammer.modifyKnownOne(
-            recipe,
-            RecipeChange.builder()
-                .itemOutputs(shards)
-                .build());
+                && MaterialParts.isForm(recipe.mOutputs[0], forged))) {
+            String material = MaterialParts.materialName(recipe.mInputs[0], form);
+            if (!materials.contains(material)) continue;
+            missing.remove(material);
+            ItemStack shards = dusts.get(material)
+                .copy();
+            shards.stackSize = amount;
+            hammer.modifyKnownOne(
+                recipe,
+                RecipeChange.builder()
+                    .itemOutputs(shards)
+                    .build());
+        }
+        if (!missing.isEmpty())
+            throw new RecipeValidationException("Missing forging recipe for " + form + " of " + missing);
     }
 
     private static ItemStack part(OrePrefixes form, String material, int amount) {

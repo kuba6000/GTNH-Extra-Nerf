@@ -1,7 +1,16 @@
 package pl.kuba6000.gtnhextranerf.recipes.crafting;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import net.minecraft.item.ItemStack;
 
+import gregtech.api.util.GTUtility;
+import pl.kuba6000.gtnhextranerf.materials.MaterialParts;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeEditor;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeValidationException;
 
@@ -31,9 +40,20 @@ public final class CraftingRecipes {
         editor.removeExactly(definition.target(), 1);
     }
 
-    /** Removes every recipe that matches the definition, for families in which only some members have one. */
-    public void removeAll(CraftingDefinition definition) {
-        editor.removeKnown(editor.select(definition.target()));
+    /** Removes every recipe that matches a definition, for families in which only some members have one. */
+    public void removeAll(Collection<CraftingDefinition> definitions) {
+        // Looking targets up by output keeps this to one pass over tens of thousands of recipes
+        Map<GTUtility.ItemId, List<CraftingTarget>> targets = new HashMap<>();
+        for (CraftingDefinition definition : definitions)
+            targets.computeIfAbsent(MaterialParts.id(definition.output()), id -> new ArrayList<>())
+                .add(definition.target());
+        editor.removeKnown(editor.select(recipe -> {
+            ItemStack output = recipe.output();
+            if (output == null || output.getItem() == null) return false;
+            for (CraftingTarget target : targets.getOrDefault(MaterialParts.id(output), Collections.emptyList()))
+                if (target.test(recipe)) return true;
+            return false;
+        }));
     }
 
     public boolean makes(ItemStack output) {
