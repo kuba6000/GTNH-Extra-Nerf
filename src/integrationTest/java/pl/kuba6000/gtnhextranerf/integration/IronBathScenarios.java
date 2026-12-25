@@ -396,7 +396,9 @@ public final class IronBathScenarios {
                 }
             })
             .withinTicks(600)
-            .awaitServer("all three native cast products remain Cast Iron", () -> {
+            .awaitServerAccelerated("all three native cast products remain Cast Iron", 100, () -> {
+                // One LV buffer barely covers the block recipe
+                for (BaseMetaTileEntity caster : casters) caster.setStoredEU(caster.getEUCapacity());
                 for (int i = 0; i < casters.length; i++) {
                     MTEBasicMachine machine = (MTEBasicMachine) casters[i].getMetaTileEntity();
                     ItemStack output = machine.getStackInSlot(machine.getOutputSlot());
@@ -1628,7 +1630,7 @@ public final class IronBathScenarios {
         int[] perspective = new int[1];
         int[] guiScale = new int[1];
         ClientScenario scenario = ClientTest.scenario(helper)
-            .defaultTimeoutTicks(30000)
+            .defaultTimeoutTicks(1200)
             .server("construct native furnace", () -> {
                 verifyRegistrations();
                 fixture[0] = new Fixture(helper);
@@ -1648,6 +1650,7 @@ public final class IronBathScenarios {
                 mc.gameSettings.thirdPersonView = perspective[0];
                 mc.gameSettings.guiScale = guiScale[0];
             })
+            .withinTicks(30000)
             .awaitServerAccelerated("warm the empty vessel below visible incandescence", 1, () -> {
                 fixture[0].refillPower();
                 double kelvin = fixture[0].state()
@@ -1696,7 +1699,8 @@ public final class IronBathScenarios {
             .awaitClient(
                 "cold controller screen closed",
                 client -> check(Minecraft.getMinecraft().currentScreen == null, "Cold controller screen is still open"))
-            .awaitServerAccelerated("cold charges show partial heating progress", 1, () -> {
+            .withinTicks(30000)
+            .awaitServerAccelerated("cold charges show partial heating progress", 100, () -> {
                 fixture[0].refillPower();
                 double progress = fixture[0].state()
                     .chargeGroups(0, 1)
@@ -1765,6 +1769,7 @@ public final class IronBathScenarios {
                 f.input.setInventorySlotContents(1, GTOreDictUnificator.get(OrePrefixes.dust, Materials.Calcite, 1));
                 f.input.markDirty();
             })
+            .withinTicks(30000)
             .awaitServerAccelerated("twelve Coke directly carburize the working charge into Cast Iron", 1, () -> {
                 fixture[0].refillPower();
                 IronBath observed = fixture[0].state();
@@ -1781,6 +1786,7 @@ public final class IronBathScenarios {
                     fixture[0].oxygen()
                         .fill(ForgeDirection.UNKNOWN, Materials.Oxygen.getGas(26112), true) == 26112,
                     "Oxygen hatch rejected the 816-carbon-unit refinement dose"))
+            .withinTicks(30000)
             .awaitServerAccelerated("clean the bath and form slag", 100, () -> {
                 Fixture f = fixture[0];
                 f.refillPower();
@@ -1910,8 +1916,12 @@ public final class IronBathScenarios {
             .click(tapTarget("bathTrigger"))
             .awaitServer("outlet GUI edits reached authoritative controls", () -> {
                 fixture[0].refillPower();
-                check(fixture[0].metalTap.getAmountPerPulse() == 16, "GUI amount edit did not reach the server");
-                check(fixture[0].metalTap.getRedstoneMode() == 0, "GUI did not cycle stopped mode to pulse mode");
+                check(
+                    fixture[0].metalTap.getAmountPerPulse() == 16,
+                    "GUI amount edit left " + fixture[0].metalTap.getAmountPerPulse() + " on the server");
+                check(
+                    fixture[0].metalTap.getRedstoneMode() == 0,
+                    "GUI left redstone mode " + fixture[0].metalTap.getRedstoneMode() + " on the server");
             })
             .click(blankScreenCorner())
             .capture("tap-gui")
@@ -1942,9 +1952,14 @@ public final class IronBathScenarios {
         scenario.server("queue a real cold charge before controller pickup", () -> {
             fixture[0].input.setInventorySlotContents(0, GTOreDictUnificator.get(OrePrefixes.dust, Materials.Iron, 1));
             fixture[0].input.markDirty();
+            // The bath is full, so the charge enters only after a whole ingot has been tapped
+            fixture[0].metalTap.setAmountPerPulse(144);
+            fixture[0].metalTap.setRedstoneMode(2);
         })
-            .awaitServerAccelerated("cold charge reached the persisted queue", 1, () -> {
+            .withinTicks(600)
+            .awaitServerAccelerated("cold charge reached the persisted queue", 100, () -> {
                 fixture[0].refillPower();
+                fixture[0].metalTap.drain(Integer.MAX_VALUE, true);
                 check(
                     fixture[0].state()
                         .pendingMetalMb() > 0,

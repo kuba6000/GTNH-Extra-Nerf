@@ -20,6 +20,7 @@ import betterquesting.api.properties.NativeProps;
 import betterquesting.api.questing.IQuest;
 import betterquesting.api.questing.party.IParty;
 import betterquesting.api.utils.BigItemStack;
+import betterquesting.api2.cache.QuestCache;
 import betterquesting.questing.QuestDatabase;
 import betterquesting.questing.party.PartyManager;
 import betterquesting.storage.QuestSettings;
@@ -109,11 +110,14 @@ final class PartyRewardIntegrationTests {
     }
 
     private static EntityPlayerMP player(WorldServer world, String name) {
-        return new EntityPlayerMP(
+        EntityPlayerMP player = new EntityPlayerMP(
             MinecraftServer.getServer(),
             world,
             new GameProfile(UUID.randomUUID(), name),
             new ItemInWorldManager(world));
+        // Better Questing attaches it when a player joins a world, which these never do
+        player.registerExtendedProperties(QuestCache.LOC_QUEST_CACHE.toString(), new QuestCache());
+        return player;
     }
 
     private static void check(boolean condition, String message) {

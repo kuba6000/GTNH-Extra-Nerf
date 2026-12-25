@@ -329,8 +329,11 @@ public final class NativeScenarios {
                 }
                 NBTTagCompound saved = new NBTTagCompound();
                 data.writeToNBT(saved);
-                if (powered) for (ProgressionTier tier : ProgressionTier.values())
-                    MachineProgression.certify(helper.getWorld(), tier);
+                // Earlier scenarios may leave certificates behind
+                for (ProgressionTier tier : ProgressionTier.values()) {
+                    if (powered) MachineProgression.certify(helper.getWorld(), tier);
+                    else MachineProgression.revoke(helper.getWorld(), tier);
+                }
                 try {
                     fixture.verify();
                 } catch (Exception failure) {

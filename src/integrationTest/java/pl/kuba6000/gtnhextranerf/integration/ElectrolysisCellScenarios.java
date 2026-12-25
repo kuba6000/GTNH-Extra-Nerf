@@ -416,9 +416,13 @@ public final class ElectrolysisCellScenarios {
             .awaitClient("the welcome screen covers it", client -> check(showsScreen("GuideWelcomeScreen"), "No guide"))
             .key(Keyboard.KEY_SPACE, ' ')
             .awaitClient("the welcome screen closes", client -> check(showsScreen("GuideScreen"), "Welcome stays"));
-        for (String path : new String[] { "index.md", "electrolysis-cell/index.md", "electrolysis-cell/mixture.md",
+        String[] paths = { "index.md", "electrolysis-cell/index.md", "electrolysis-cell/mixture.md",
             "electrolysis-cell/operation.md", "iron-bath/index.md", "iron-bath/chemistry.md",
-            "iron-bath/operation.md" }) {
+            "iron-bath/operation.md" };
+        // Screens needed to reach the end of each page
+        int[] scrolls = { 0, 3, 2, 1, 2, 2, 4 };
+        for (int index = 0; index < paths.length; index++) {
+            String path = paths[index];
             String page = path.replace(".md", "")
                 .replace('/', '-');
             int[] waited = new int[1];
@@ -428,7 +432,7 @@ public final class ElectrolysisCellScenarios {
                     check(++waited[0] > 40, "Waiting for the page layout");
                 })
                 .capture("guide-" + page + "-0");
-            for (int part = 1; part <= 4; part++) {
+            for (int part = 1; part <= scrolls[index]; part++) {
                 for (int notch = 0; notch < 18; notch++) scenario.scroll(guideText(), -120);
                 scenario.capture("guide-" + page + "-" + part);
             }

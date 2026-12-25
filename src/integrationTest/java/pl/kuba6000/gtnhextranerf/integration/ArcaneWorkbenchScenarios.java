@@ -147,6 +147,11 @@ public final class ArcaneWorkbenchScenarios {
                 player.sendContainerToPlayer(player.openContainer);
             })
             .awaitScreen(GuiArcaneWorkbench.class)
+            // Contents sent before the client opens the window are dropped
+            .server("send the opened workbench contents", () -> {
+                EntityPlayerMP player = player();
+                player.sendContainerToPlayer(player.openContainer);
+            })
             .awaitClient("recipe preview reached the client", client -> {
                 check(
                     Minecraft.getMinecraft().thePlayer.openContainer.getSlot(0)

@@ -81,14 +81,16 @@ public final class ChickenJockeyWarpTests {
             throw new AssertionError("Expected a bounded horde of complete jockey pairs");
         }
         for (EntityZombie rider : riders) {
-            double distance = Math.hypot(rider.posX - player.posX, rider.posZ - player.posZ);
             if (!rider.isChild() || !(rider.ridingEntity instanceof EntityChicken chicken)
                 || !mounts.contains(chicken)
                 || !chicken.func_152116_bZ()
-                || chicken.riddenByEntity != rider
-                || distance < 8
-                || distance > 16) {
-                throw new AssertionError("Expected a baby zombie on a jockey chicken 8 to 16 blocks away");
+                || chicken.riddenByEntity != rider) {
+                throw new AssertionError("Expected a baby zombie on a jockey chicken");
+            }
+            // The rider sits slightly off the chicken, which is what gets placed
+            double distance = Math.hypot(chicken.posX - player.posX, chicken.posZ - player.posZ);
+            if (distance < 8 || distance > 16) {
+                throw new AssertionError("Expected the jockey 8 to 16 blocks away, was " + distance);
             }
         }
     }
