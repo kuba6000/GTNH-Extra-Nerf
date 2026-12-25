@@ -2054,7 +2054,13 @@ public final class IronBathScenarios {
             check(
                 Minecraft.getMinecraft().thePlayer.inventory.getItemStack() == null,
                 "Cannot clear hover with an item on the cursor");
-            return new ClickTarget(gui, new Rectangle(2, 2, 2, 2), () -> true);
+            // Until ModularUI draws again, the click would still reach the widget under the previous position
+            return new ClickTarget(
+                gui,
+                new Rectangle(2, 2, 2, 2),
+                () -> !(gui instanceof GuiContainerWrapper wrapper) || wrapper.getScreen()
+                    .getContext()
+                    .getTopHovered() == null);
         });
     }
 
@@ -2062,7 +2068,11 @@ public final class IronBathScenarios {
         return ClientTarget.of(name, window -> {
             window.screen(GuiContainerWrapper.class);
             IWidget widget = tapWidget(name);
-            return new ClickTarget(widget, new Rectangle(widget.getArea()), widget::isEnabled);
+            // ModularUI finds the hovered widget while drawing, so a click before that frame is lost
+            return new ClickTarget(
+                widget,
+                new Rectangle(widget.getArea()),
+                () -> widget.isEnabled() && widget.isHovering());
         });
     }
 

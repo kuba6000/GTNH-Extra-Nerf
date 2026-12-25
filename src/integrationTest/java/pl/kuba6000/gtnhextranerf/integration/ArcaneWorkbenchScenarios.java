@@ -150,6 +150,8 @@ public final class ArcaneWorkbenchScenarios {
             // Contents sent before the client opens the window are dropped
             .server("send the opened workbench contents", () -> {
                 EntityPlayerMP player = player();
+                // The workbench window has no offhand slot
+                player.sendContainerToPlayer(player.inventoryContainer);
                 player.sendContainerToPlayer(player.openContainer);
             })
             .awaitClient("recipe preview reached the client", client -> {
