@@ -8,6 +8,13 @@ on:
 
 jobs:
   build-and-test:
+    # The shared workflow's linkage check needs these even in runs that skip it
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      pull-requests: write
+      statuses: write
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/build-and-test.yml@master
     with:
       # Keep compilation, tests, Checkstyle and Spotless, but skip the
