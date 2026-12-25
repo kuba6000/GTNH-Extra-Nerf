@@ -36,15 +36,19 @@ final class ShapedParts {
     /** Refuses to remove a part's recipe unless one of the other machines makes the same part. */
     static void remove(RecipeContext recipes, MachineRecipes machine, List<GTRecipe> removed,
         RecipeMap<?>... alternatives) {
-        List<ItemStack> missing = notMadeBy(recipes, removed, alternatives);
-        if (!missing.isEmpty()) throw new RecipeValidationException("No other machine makes " + names(missing));
+        requireMade(recipes, outputs(removed), alternatives);
         machine.removeKnown(removed);
+    }
+
+    static void requireMade(RecipeContext recipes, Collection<ItemStack> parts, RecipeMap<?>... machines) {
+        List<ItemStack> missing = notMadeBy(recipes, parts, machines);
+        if (!missing.isEmpty()) throw new RecipeValidationException("No other machine makes " + names(missing));
     }
 
     /** Like {@link #remove}, but also accepts parts that can only be crafted by hand. */
     static void removeCraftable(RecipeContext recipes, MachineRecipes machine, List<GTRecipe> removed,
         RecipeMap<?>... alternatives) {
-        List<ItemStack> missing = notMadeBy(recipes, removed, alternatives).stream()
+        List<ItemStack> missing = notMadeBy(recipes, outputs(removed), alternatives).stream()
             .filter(
                 output -> !recipes.crafting()
                     .makes(output))
@@ -53,13 +57,13 @@ final class ShapedParts {
         machine.removeKnown(removed);
     }
 
-    private static List<ItemStack> notMadeBy(RecipeContext recipes, List<GTRecipe> removed,
+    private static List<ItemStack> notMadeBy(RecipeContext recipes, Collection<ItemStack> parts,
         RecipeMap<?>... alternatives) {
         Set<GTUtility.ItemId> available = new HashSet<>();
         for (RecipeMap<?> map : alternatives) for (GTRecipe recipe : recipes.machine(map)
             .select(recipe -> true))
             for (ItemStack output : recipe.mOutputs) if (output != null) available.add(MaterialParts.id(output));
-        return outputs(removed).stream()
+        return parts.stream()
             .filter(output -> !available.contains(MaterialParts.id(output)))
             .collect(Collectors.toList());
     }

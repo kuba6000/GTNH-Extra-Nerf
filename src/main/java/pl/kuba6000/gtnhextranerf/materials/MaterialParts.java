@@ -39,8 +39,12 @@ public final class MaterialParts {
 
     /** The material's registered name, or null when the item is not this form of any material. */
     public static String materialName(ItemStack part, OrePrefixes form) {
+        if (part == null) return null;
         ItemData data = GTOreDictUnificator.getItemData(part);
-        if (isAssociated(data, form)) return data.mMaterial.mMaterial.mName;
+        if (data != null && data.mPrefix != null && data.hasValidMaterialData()) {
+            // The names alone would take a long rod of Titanium for a rod of "LongTitanium"
+            return data.mPrefix == form ? data.mMaterial.mMaterial.mName : null;
+        }
         List<String> names = materialNames(part, form);
         return names.isEmpty() ? null : names.get(0);
     }

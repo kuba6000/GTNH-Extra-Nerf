@@ -3,6 +3,7 @@ package pl.kuba6000.gtnhextranerf.loader.recipes;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.outputs;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.remove;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.removeCraftable;
+import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.requireMade;
 import static pl.kuba6000.gtnhextranerf.loader.recipes.ShapedParts.shaped;
 
 import java.util.ArrayList;
@@ -105,6 +106,13 @@ public final class MetalShapingRecipes implements RecipeModule {
                     .duration(Math.max(recipe.mDuration, LONG_ROD_TICKS))
                     .build());
         }
+        requireMade(
+            recipes,
+            outputs(castRods).stream()
+                .map(rod -> part(rod, OrePrefixes.stick, OrePrefixes.stickLong, 1))
+                .collect(Collectors.toList()),
+            RecipeMaps.extruderRecipes,
+            RecipeMaps.fluidSolidifierRecipes);
         remove(recipes, extruder, extrudedBolts, RecipeMaps.cutterRecipes);
         remove(recipes, solidifier, castRods, RecipeMaps.cutterRecipes);
         remove(recipes, solidifier, castBolts, RecipeMaps.cutterRecipes);

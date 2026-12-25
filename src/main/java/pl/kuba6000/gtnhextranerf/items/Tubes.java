@@ -43,7 +43,8 @@ public final class Tubes {
 
     private static void registerFor(RecipeMap<?> map, ItemList shape) {
         for (GTRecipe recipe : map.getAllRecipes()) {
-            if (!usesShape(recipe, shape)) continue;
+            if (!usesShape(recipe, shape) || recipe.mOutputs.length != 1
+                || !MaterialParts.isForm(recipe.mOutputs[0], OrePrefixes.ring)) continue;
             ItemStack ring = recipe.mOutputs[0];
             BY_RING.computeIfAbsent(MaterialParts.id(ring), id -> register(ring));
         }
