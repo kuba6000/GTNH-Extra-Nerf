@@ -488,4 +488,37 @@ gtnhextranerf.iron_bath.tooltip.structure.tap_name=Bath Tapping Hatch
 gtnhextranerf.iron_bath.tooltip.structure.tap_walls=1 or more beside the coils, with all five heights shown in NEI
 gtnhextranerf.iron_bath.tooltip.structure.measurement=Optional (LuV) in place of any refractory casing on the chimney
 
+gt.blockmachines.multimachine.gtnhextranerf.electrolysis_cell.name=Aluminium Electrolysis Cell
+
+gtnhextranerf.electrolysis_cell.heating_hatch=Heating Energy Hatch
+gtnhextranerf.electrolysis_cell.electrolysis_hatch=Electrolysis Energy Hatch
+gtnhextranerf.electrolysis_cell.error.heating=Place at least one energy hatch in the floor to heat the bath
+gtnhextranerf.electrolysis_cell.error.electrolysis=Place at least one energy hatch in the anode beams for electrolysis
+gtnhextranerf.electrolysis_cell.error.electrolysis_tier=All energy hatches in the anode beams must be the same tier
+gtnhextranerf.electrolysis_cell.error.input=Use ordinary input buses
+gtnhextranerf.electrolysis_cell.gui.status.0=Needs cryolite
+gtnhextranerf.electrolysis_cell.gui.status.1=Bath is frozen
+gtnhextranerf.electrolysis_cell.gui.status.2=Short circuit!
+gtnhextranerf.electrolysis_cell.gui.temperature=Temperature: %s K
+gtnhextranerf.electrolysis_cell.gui.heating=Heating: %s EU/t
+gtnhextranerf.electrolysis_cell.gui.bath=Bath: %s / %s
+gtnhextranerf.electrolysis_cell.gui.contents=Bath: %s / %s dusts
+gtnhextranerf.electrolysis_cell.gui.composition=About %s%% alumina, %s%% cryolite
+gtnhextranerf.electrolysis_cell.gui.powder.0=No undissolved alumina
+gtnhextranerf.electrolysis_cell.gui.powder.1=A little undissolved alumina
+gtnhextranerf.electrolysis_cell.gui.powder.2=Undissolved alumina on the bottom
+gtnhextranerf.electrolysis_cell.gui.powder.3=Thick layer of undissolved alumina
+gtnhextranerf.electrolysis_cell.gui.aluminium=Metal: %s / %s L
+gtnhextranerf.electrolysis_cell.gui.electrolysis=Electrolysis: %s EU/t
+gtnhextranerf.electrolysis_cell.tooltip.type=Electrolysis Cell
+gtnhextranerf.electrolysis_cell.tooltip.0=Dissolves Alumina Dust in molten Cryolite and turns both into Molten Aluminium
+gtnhextranerf.electrolysis_cell.tooltip.1=An empty cell starts with 128 Cryolite Dust. Alumina waits in the bus until the bath melts
+gtnhextranerf.electrolysis_cell.tooltip.2=More Cryolite makes aluminium faster and cheaper in EU. More Alumina saves Cryolite
+gtnhextranerf.electrolysis_cell.tooltip.3=Electrolysis uses all supplied amps. Each voltage tier above MV doubles the EU per ingot
+gtnhextranerf.electrolysis_cell.tooltip.4=A hotter bath dissolves Alumina faster. A frozen bath keeps its contents
+gtnhextranerf.electrolysis_cell.tooltip.controller=Front centre, one layer above the floor
+gtnhextranerf.electrolysis_cell.tooltip.floor=1+ in place of any refractory floor casing, any amperage
+gtnhextranerf.electrolysis_cell.tooltip.beam=1+ in place of any anode beam casing, any amperage, all the same tier
+gtnhextranerf.electrolysis_cell.tooltip.ports=Any casing beside the controller
+
 chat.warptheory.gtnhextranerf.chicken_jockeys=The poultrygeist has come for you.

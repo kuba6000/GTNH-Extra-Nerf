@@ -69,7 +69,7 @@ import gregtech.common.render.IMTERenderer;
 import gregtech.common.tileentities.machines.IDualInputHatch;
 import gregtech.common.tileentities.machines.IRecipeProcessingAwareHatch;
 import io.netty.buffer.ByteBuf;
-import pl.kuba6000.gtnhextranerf.client.render.IronBathSurfaceRenderer;
+import pl.kuba6000.gtnhextranerf.client.render.BathSurfaceRenderer;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronBath;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronBath.Surface;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronProduct;
@@ -306,7 +306,7 @@ public final class MTEIronBathFurnace extends MTEExtendedPowerMultiBlockBase<MTE
         // Preplace the spouts and energy hatch before StructureLib fills in the casings
         placingNeiPreview = true;
         IronBathStructure.Offset tap = IronBathStructure.METAL_TAP;
-        for (int band = 0; band < IronBathStructure.TANK_HEIGHT; band++) {
+        for (int band = 0; band < IronBathStructure.TANK.height(); band++) {
             placePreviewHatch(
                 IronBathFurnace.tap(1),
                 new IronBathStructure.Offset(tap.x(), tap.y() + band, tap.z()),
@@ -458,12 +458,12 @@ public final class MTEIronBathFurnace extends MTEExtendedPowerMultiBlockBase<MTE
     @Override
     @SideOnly(Side.CLIENT)
     public void renderTESR(double x, double y, double z, float timeSinceLastTick) {
-        IronBathSurfaceRenderer.render(getExtendedFacing(), surface, x, y, z);
+        BathSurfaceRenderer.render(getExtendedFacing(), surface, x, y, z);
     }
 
     @Override
     public AxisAlignedBB getRenderBoundingBox(int x, int y, int z) {
-        return IronBathStructure.tankBounds(getExtendedFacing(), x, y, z);
+        return IronBathStructure.TANK.bounds(getExtendedFacing(), x, y, z);
     }
 
     private OverclockCalculator heatingOverclock() {

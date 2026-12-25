@@ -8,6 +8,10 @@ catalog, including exact values and requirements, is
 
 - Crafting the Universal Wireless Terminal also consumes one ME Processing Pattern Terminal
 
+## Aluminium Electrolysis Cell
+
+- The Aluminium Electrolysis Cell turns Alumina and Cryolite into Molten Aluminium. Separate energy hatches heat the bath and drive electrolysis.
+
 ## Botania structural glass
 
 - Managlass, Alfglass and Bifrost Block count as HV glass in GregTech.
@@ -326,7 +330,8 @@ catalog, including exact values and requirements, is
 ## Aluminium, Ilmenite and Titanium
 
 - The direct Aluminium Oxide + Carbon blast-furnace route is removed.
-- Aluminium/Cryolite, Nitrogen and no-gas routes take longer; seven alternative
+- The Alumina + Cryolite blast-furnace recipe takes 20 minutes.
+- Nitrogen and no-gas routes take longer; seven alternative
   gas variants are removed.
 - TConstruct Aluminium receives corresponding duration/heat changes and loses
   seven alternative gas routes, but keeps its no-gas route.

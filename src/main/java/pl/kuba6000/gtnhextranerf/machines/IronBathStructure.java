@@ -4,10 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.util.AxisAlignedBB;
-
 import com.github.bsideup.jabel.Desugar;
-import com.gtnewhorizon.structurelib.alignment.enumerable.ExtendedFacing;
 
 /** Chimney, feed conveyor and physical port positions relative to a north-facing controller. */
 public final class IronBathStructure {
@@ -25,11 +22,7 @@ public final class IronBathStructure {
     public static final int MIN_Z = -2;
     public static final int MAX_Z = 4;
     // Tank boundaries in StructureLib's controller-centred ABC coordinates
-    public static final double TANK_MIN_A = -9.5;
-    public static final double TANK_BOTTOM_B = -2.5;
-    public static final double TANK_MIN_C = -0.5;
-    public static final int TANK_WIDTH = 3;
-    public static final int TANK_HEIGHT = 5;
+    public static final BathTank TANK = new BathTank(-9.5, -2.5, -0.5, 3, 5, 3);
 
     @Desugar
     public record Offset(int x, int y, int z) {}
@@ -86,32 +79,6 @@ public final class IronBathStructure {
 
     public static int portBand(int relativeY) {
         return relativeY - METAL_TAP.y();
-    }
-
-    public static AxisAlignedBB tankBounds(ExtendedFacing facing, int x, int y, int z) {
-        double minX = Double.POSITIVE_INFINITY, minY = Double.POSITIVE_INFINITY, minZ = Double.POSITIVE_INFINITY;
-        double maxX = Double.NEGATIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY, maxZ = Double.NEGATIVE_INFINITY;
-        double[] point = new double[3];
-        double[] world = new double[3];
-        for (int a = 0; a < 2; a++) for (int b = 0; b < 2; b++) for (int c = 0; c < 2; c++) {
-            point[0] = TANK_MIN_A + a * TANK_WIDTH;
-            point[1] = TANK_BOTTOM_B - b * TANK_HEIGHT;
-            point[2] = TANK_MIN_C + c * TANK_WIDTH;
-            facing.getWorldOffset(point, world);
-            minX = Math.min(minX, world[0]);
-            minY = Math.min(minY, world[1]);
-            minZ = Math.min(minZ, world[2]);
-            maxX = Math.max(maxX, world[0]);
-            maxY = Math.max(maxY, world[1]);
-            maxZ = Math.max(maxZ, world[2]);
-        }
-        return AxisAlignedBB.getBoundingBox(
-            x + 0.5 + minX,
-            y + 0.5 + minY,
-            z + 0.5 + minZ,
-            x + 0.5 + maxX,
-            y + 0.5 + maxY,
-            z + 0.5 + maxZ);
     }
 
     private static List<Offset> findCoils() {

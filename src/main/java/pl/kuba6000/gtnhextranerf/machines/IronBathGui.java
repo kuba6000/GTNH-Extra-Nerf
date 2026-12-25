@@ -2,7 +2,6 @@ package pl.kuba6000.gtnhextranerf.machines;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.function.Supplier;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
@@ -12,13 +11,11 @@ import net.minecraftforge.fluids.FluidStack;
 
 import com.cleanroommc.modularui.api.drawable.IDrawable;
 import com.cleanroommc.modularui.api.drawable.IKey;
-import com.cleanroommc.modularui.api.widget.IWidget;
 import com.cleanroommc.modularui.drawable.GuiDraw;
 import com.cleanroommc.modularui.drawable.text.TextRenderer;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.viewport.ModularGuiContext;
 import com.cleanroommc.modularui.theme.WidgetThemeEntry;
-import com.cleanroommc.modularui.utils.Alignment;
 import com.cleanroommc.modularui.utils.Alignment.MainAxis;
 import com.cleanroommc.modularui.utils.Color;
 import com.cleanroommc.modularui.utils.GlStateManager;
@@ -30,8 +27,6 @@ import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widgets.ButtonWidget;
 import com.cleanroommc.modularui.widgets.ItemDisplayWidget;
-import com.cleanroommc.modularui.widgets.ListWidget;
-import com.cleanroommc.modularui.widgets.TextWidget;
 import com.cleanroommc.modularui.widgets.TransformWidget;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.github.bsideup.jabel.Desugar;
@@ -39,15 +34,12 @@ import com.github.bsideup.jabel.Desugar;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import gregtech.api.structure.error.StructureErrorRegistry;
 import gregtech.api.util.GTUtility;
-import gregtech.api.util.shutdown.ShutDownReasonRegistry;
-import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronBath.ChargeGroup;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronProduct;
 
 /** Bath quantities are synchronized only while a player views this panel. */
-final class IronBathGui extends MTEMultiBlockBaseGui<MTEIronBathFurnace> {
+final class IronBathGui extends BathGui<MTEIronBathFurnace> {
 
     private static final int CHARGE_GROUPS_PER_PAGE = 12;
     private static final int CHARGE_GROUPS_HEIGHT = 21;
@@ -198,29 +190,6 @@ final class IronBathGui extends MTEMultiBlockBaseGui<MTEIronBathFurnace> {
     }
 
     @Override
-    protected ListWidget<IWidget, ?> createTerminalTextWidget(PanelSyncManager sync, ModularPanel parent) {
-        return new ListWidget<>().name("bathDiagnostics")
-            .fullWidth()
-            .child(
-                new ParentWidget<>().fullWidth()
-                    .coverChildrenHeight(0)
-                    .child(createShutdownReasonWidget(sync))
-                    .setEnabledIf(widget -> !showsExactStructureError(sync)))
-            .child(createStructureErrorWidget(sync));
-    }
-
-    private boolean showsExactStructureError(PanelSyncManager sync) {
-        List<?> errors = sync.findSyncHandler("structureErrors", GenericListSyncHandler.class)
-            .getValue();
-        return ShutDownReasonRegistry.STRUCTURE_INCOMPLETE.getKey()
-            .equals(
-                baseMetaTileEntity.getLastShutDownReason()
-                    .getKey())
-            && errors.stream()
-                .anyMatch(error -> error != StructureErrorRegistry.UNKNOWN_STRUCTURE_ERROR);
-    }
-
-    @Override
     public Flow createMainColumn(ModularPanel panel, PanelSyncManager sync) {
         // Reserve space for the title tab and the NEI search field
         panel.topRel(0.5f, NEI_CENTER_OFFSET, 0.5f);
@@ -338,12 +307,6 @@ final class IronBathGui extends MTEMultiBlockBaseGui<MTEIronBathFurnace> {
                     .right(2)
                     .bottom(3)
                     .child(createMaintIssueHoverableTerminal(sync)));
-    }
-
-    private boolean showsDiagnostics() {
-        return shouldShutdownReasonBeDisplayed(
-            baseMetaTileEntity.getLastShutDownReason()
-                .getDisplayString());
     }
 
     private ParentWidget<?> createChargeGroups(Layout layout) {
@@ -665,16 +628,6 @@ final class IronBathGui extends MTEMultiBlockBaseGui<MTEIronBathFurnace> {
     private String productName() {
         return IronBathFurnace.material(PRODUCTS[product.getValue()])
             .getLocalizedName();
-    }
-
-    private static TextWidget<?> label(Supplier<String> value, int x, int y, int width) {
-        return IKey.dynamic(value)
-            .asWidget()
-            .pos(x, y)
-            .size(width, 12)
-            .textAlign(Alignment.CenterLeft)
-            .color(0xFF292C30)
-            .shadow(false);
     }
 
     private static String text(String key, Object... arguments) {

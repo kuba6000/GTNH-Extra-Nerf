@@ -837,8 +837,11 @@ to produce 4 Aluminium ingots and 3,000 L Carbon Dioxide is removed.
 
 ### Cryolite route
 
-- Duration increases from 80 seconds to 120 seconds.
+- Duration increases from 80 seconds to 20 minutes.
 - Inputs, four-ingot output, MV voltage and 963 K requirement remain.
+
+This recipe supplies the first Aluminium. The
+[Aluminium Electrolysis Cell](#aluminium-electrolysis-cell) is the production route.
 
 ### Aluminium dust routes
 
@@ -1370,6 +1373,26 @@ tag, so it also shows as one tag in advanced tooltips.
 `FoodStats.addStats` call to take hunger and overrides the display name. Hodgepodge's mixins on the same class touch
 `onLeftClickEntity` and the constructor only. `items.HungryAxe` uses the shared `FoodStats` NBT API rather than the
 client-only hunger setter. A Horizon-QA scenario exercises server-side player inventory ticks with the real axe.
+
+## Aluminium Electrolysis Cell
+
+The Aluminium Electrolysis Cell is an MV multiblock that produces Molten Aluminium
+from a persistent bath of Cryolite and dissolved Alumina. Energy hatches in
+the floor heat the bath. Energy hatches in the anode beams drive electrolysis and
+use every amp supplied.
+
+- An empty cell starts with 128 Cryolite Dust and melts at 1,100 K.
+- 10 Alumina Dust yield 4 ingots and 10 Cryolite Dust yield 1 ingot.
+- Electrolysis costs at least 81,920 EU per ingot, 122,880 EU at an even mixture
+  and 163,840 EU at 75% Alumina. Each voltage tier above MV doubles the cost.
+- All energy hatches in the anode beams must be the same tier.
+- 18,432 L of untapped aluminium short-circuit the anodes. The cell then draws full
+  power without producing until metal is tapped.
+- A frozen bath keeps its contents and resumes after reheating.
+- The top of the bath is visible in the open pot. Its level follows the contents, and
+  it turns pale and still when frozen.
+
+The in-game guide lists the full formulas for consumption, heating and dissolving.
 
 ## Electric Iron Bath
 

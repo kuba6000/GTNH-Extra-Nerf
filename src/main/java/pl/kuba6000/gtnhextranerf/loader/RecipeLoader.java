@@ -14,6 +14,7 @@ import pl.kuba6000.gtnhextranerf.loader.recipes.IronBathAlloyRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.IronBathMetalProcessingRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.ProgressionRecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.SlimeRecipeNerf;
+import pl.kuba6000.gtnhextranerf.machines.AluminiumElectrolysisCell;
 import pl.kuba6000.gtnhextranerf.machines.Brainrotter;
 import pl.kuba6000.gtnhextranerf.machines.IronBathFurnace;
 import pl.kuba6000.gtnhextranerf.materials.TungstenSteelProduction;
@@ -40,6 +41,7 @@ public final class RecipeLoader {
                     .register(new TungstenSteelProduction())
                     .register(new Brainrotter())
                     .register(new IronBathFurnace())
+                    .register(new AluminiumElectrolysisCell())
                     .register(new IronBathAlloyRecipes())
                     .register(new IronBathMetalProcessingRecipes())
                     .run();

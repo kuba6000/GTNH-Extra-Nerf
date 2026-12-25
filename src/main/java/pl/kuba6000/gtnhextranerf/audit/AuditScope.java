@@ -116,6 +116,11 @@ public enum AuditScope implements AuditDefinition {
     REMOVE_IRON_BATH_ALLOY_LOOT(removed(2)),
     REMOVE_AMBIGUOUS_SHAFT_ALLOY_RECYCLING(removed(3)),
     RESTRICT_CHAINMAIL_STEEL_RECOVERY(removed(8)),
+    ADD_ELECTROLYSIS_CELL_RECIPE(AuditExpectation.exact()
+        .added(1)
+        .build()),
+    VERIFY_ELECTROLYSIS_CELL(AuditExpectation.exact()
+        .build()),
     VERIFY_IRON_BATH(AuditExpectation.exact()
         .build()),
     VERIFY_BRAINROTTER(AuditExpectation.exact()

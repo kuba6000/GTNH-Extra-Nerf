@@ -91,7 +91,7 @@ public final class IronBathSurfaceScenarios {
         for (int count : new int[] { 1, 16, 64 }) {
             SurfaceProfile[] profile = new SurfaceProfile[1];
             scenario.client("prepare " + count + " visible bath surfaces", client -> {
-                profile[0] = new SurfaceProfile(count);
+                profile[0] = new SurfaceProfile(count, clientMachine(), 4, -8.5, -5.5, -1.5);
                 profiles.add(profile[0]);
                 client.afterTest(profile[0]::close);
             });
@@ -125,7 +125,9 @@ public final class IronBathSurfaceScenarios {
         scenario.serverSequence()
             .thenIdle(40);
         scenario.capture("surface-frozen-slag-later")
-            .client("retain raw CPU, GPU and allocation measurements", client -> writeProfiles(profiles))
+            .client(
+                "retain raw CPU, GPU and allocation measurements",
+                client -> writeProfiles(profiles, "surface-rendering-profile"))
             .client(
                 "the controller owns a world renderer",
                 client -> check(
@@ -197,7 +199,7 @@ public final class IronBathSurfaceScenarios {
         }
     }
 
-    private static void writeProfiles(List<SurfaceProfile> profiles) {
+    static void writeProfiles(List<SurfaceProfile> profiles, String name) {
         JsonObject output = new JsonObject();
         output.addProperty(
             "scope",
@@ -206,7 +208,7 @@ public final class IronBathSurfaceScenarios {
         JsonArray cases = new JsonArray();
         for (SurfaceProfile profile : profiles) cases.add(profile.result);
         output.add("cases", cases);
-        File file = new File(System.getProperty("horizonqa.reportDir"), "artifacts/surface-rendering-profile.json");
+        File file = new File(System.getProperty("horizonqa.reportDir"), "artifacts/" + name + ".json");
         check(
             file.getParentFile()
                 .isDirectory()
@@ -226,9 +228,13 @@ public final class IronBathSurfaceScenarios {
         if (!condition) throw new AssertionError(message);
     }
 
-    private static final class SurfaceProfile {
+    static final class SurfaceProfile {
 
         private final int count;
+        private final int stepX;
+        private final double originX;
+        private final double originY;
+        private final double originZ;
         private final IMTERenderer renderer;
         private final ThreadMXBean counters;
         private final JsonObject result = new JsonObject();
@@ -238,9 +244,13 @@ public final class IronBathSurfaceScenarios {
         private final boolean cpuEnabled;
         private final boolean allocationEnabled;
 
-        private SurfaceProfile(int count) {
+        /** Repeats one machine's surface in rows of eight, starting from the given offset. */
+        SurfaceProfile(int count, Object machine, int stepX, double originX, double originY, double originZ) {
             this.count = count;
-            Object machine = clientMachine();
+            this.stepX = stepX;
+            this.originX = originX;
+            this.originY = originY;
+            this.originZ = originZ;
             renderer = machine instanceof IMTERenderer ? (IMTERenderer) machine : null;
             counters = (ThreadMXBean) ManagementFactory.getThreadMXBean();
             check(
@@ -261,7 +271,7 @@ public final class IronBathSurfaceScenarios {
             result.add("samples", samples);
         }
 
-        private void draw(boolean measured) {
+        void draw(boolean measured) {
             check(GL11.glGetError() == GL11.GL_NO_ERROR, "GL error before surface rendering");
             check(
                 GL15.glGetQueryi(ARBTimerQuery.GL_TIME_ELAPSED, GL15.GL_CURRENT_QUERY) == 0,
@@ -272,7 +282,7 @@ public final class IronBathSurfaceScenarios {
             GL11.glMatrixMode(GL11.GL_PROJECTION);
             GL11.glPushMatrix();
             GL11.glLoadIdentity();
-            GL11.glOrtho(-2, 34, -34, 2, -100, 100);
+            GL11.glOrtho(-2, 8 * stepX + 2, -34, 2, -100, 100);
             GL11.glMatrixMode(GL11.GL_MODELVIEW);
             GL11.glPushMatrix();
             GL11.glLoadIdentity();
@@ -290,8 +300,8 @@ public final class IronBathSurfaceScenarios {
                 if (query != 0) GL15.glBeginQuery(ARBTimerQuery.GL_TIME_ELAPSED, query);
                 try {
                     for (int frame = 0; frame < 128; frame++)
-                        for (int surface = 0; surface < count; surface++) if (renderer != null)
-                            renderer.renderTESR((surface % 8) * 4 - 8.5, -5.5, (surface / 8) * 4 - 1.5, 0);
+                        for (int surface = 0; surface < count; surface++) if (renderer != null) renderer
+                            .renderTESR((surface % 8) * stepX + originX, originY, (surface / 8) * 4 + originZ, 0);
                 } finally {
                     if (query != 0) GL15.glEndQuery(ARBTimerQuery.GL_TIME_ELAPSED);
                 }
@@ -321,7 +331,7 @@ public final class IronBathSurfaceScenarios {
             if (measured) GL11.glFlush();
         }
 
-        private void collect() {
+        void collect() {
             for (int index = 0; index < queries.size(); index++) {
                 int query = queries.get(index);
                 check(GL15.glGetQueryObjecti(query, GL15.GL_QUERY_RESULT_AVAILABLE) != 0, "GPU result is pending");
@@ -330,7 +340,7 @@ public final class IronBathSurfaceScenarios {
             }
         }
 
-        private void close() {
+        void close() {
             for (int query : queries) GL15.glDeleteQueries(query);
             counters.setThreadCpuTimeEnabled(cpuEnabled);
             counters.setThreadAllocatedMemoryEnabled(allocationEnabled);

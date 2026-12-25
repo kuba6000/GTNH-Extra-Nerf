@@ -248,7 +248,7 @@ public final class IronBathFurnace implements RecipeModule {
         balance(recipes, GregtechItemList.SugarCoke.get(1), IronBath.Fuel.SUGAR_COKE);
     }
 
-    private static void assemble(RecipeContext recipes, ItemStack output, int tier, Object... inputs) {
+    static void assemble(RecipeContext recipes, ItemStack output, int tier, Object... inputs) {
         for (int slot = 0; slot < inputs.length; slot++) {
             Object input = inputs[slot];
             boolean valid = input instanceof ItemStack stack && stack.getItem() != null && stack.stackSize > 0;
@@ -258,7 +258,7 @@ public final class IronBathFurnace implements RecipeModule {
                     .anyMatch(stack -> stack != null && stack.getItem() != null);
             }
             if (!valid) throw new RecipeValidationException(
-                "Missing iron bath " + GTValues.VN[tier]
+                "Missing " + GTValues.VN[tier]
                     + " assembler ingredient in slot "
                     + slot
                     + " for "
@@ -276,23 +276,23 @@ public final class IronBathFurnace implements RecipeModule {
                     .build());
     }
 
-    private static ItemStack nativeItem(ItemList item) {
+    static ItemStack nativeItem(ItemList item) {
         ItemStack stack = item.get(1);
         if (stack == null || stack.getItem() == null)
-            throw new RecipeValidationException("Missing native iron bath construction item: " + item.name());
+            throw new RecipeValidationException("Missing native construction item: " + item.name());
         return stack;
     }
 
-    private static Object[] circuit(int tier, int amount) {
+    static Object[] circuit(int tier, int amount) {
         Materials[] tiers = { Materials.LV, Materials.MV, Materials.HV, Materials.EV, Materials.IV, Materials.LuV,
             Materials.ZPM, Materials.UV, Materials.UHV, Materials.UEV, Materials.UIV, Materials.UMV, Materials.UXV,
             Materials.MAX };
         Materials material = tiers[tier - 1];
         if (material == null || material == Materials._NULL)
-            throw new RecipeValidationException("Missing native circuit material for iron bath tier " + tier);
+            throw new RecipeValidationException("Missing native circuit material for tier " + tier);
         Object ore = OrePrefixes.circuit.get(material);
         if (GTOreDictUnificator.getOres(ore)
-            .isEmpty()) throw new RecipeValidationException("Missing iron bath circuit ingredient: " + ore);
+            .isEmpty()) throw new RecipeValidationException("Missing circuit ingredient: " + ore);
         return new Object[] { ore, amount };
     }
 
@@ -390,10 +390,9 @@ public final class IronBathFurnace implements RecipeModule {
                     .build());
     }
 
-    private static ItemStack part(OrePrefixes prefix, Materials material, int amount) {
+    static ItemStack part(OrePrefixes prefix, Materials material, int amount) {
         ItemStack stack = GTOreDictUnificator.get(prefix, material, 1);
-        if (stack == null)
-            throw new IllegalStateException("Missing iron bath construction material: " + prefix + material);
+        if (stack == null) throw new IllegalStateException("Missing construction material: " + prefix + material);
         return GTUtility.copyAmountUnsafe(amount, stack);
     }
 

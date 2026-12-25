@@ -276,7 +276,7 @@ public final class BlastFurnaceNerf implements RecipeModule {
                     .specialValue(963)
                     .build(),
                 RecipeChange.builder()
-                    .duration(2 * MINUTES)
+                    .duration(20 * MINUTES)
                     .build());
 
         replaceGasDuration(

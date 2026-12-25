@@ -58,7 +58,7 @@ class IronBathTest {
 
     @Test
     void surfaceBoundsCoverAllFiveTankRowsInEveryStructureAlignment() {
-        var north = IronBathStructure.tankBounds(ExtendedFacing.DEFAULT, 0, 0, 0);
+        var north = IronBathStructure.TANK.bounds(ExtendedFacing.DEFAULT, 0, 0, 0);
         assertEquals(7, north.minX);
         assertEquals(10, north.maxX);
         assertEquals(3, north.minY);
@@ -66,7 +66,7 @@ class IronBathTest {
         assertEquals(0, north.minZ);
         assertEquals(3, north.maxZ);
         for (ExtendedFacing facing : ExtendedFacing.values()) {
-            var bounds = IronBathStructure.tankBounds(facing, 300, 100, -40);
+            var bounds = IronBathStructure.TANK.bounds(facing, 300, 100, -40);
             double[] dimensions = { bounds.maxX - bounds.minX, bounds.maxY - bounds.minY, bounds.maxZ - bounds.minZ };
             Arrays.sort(dimensions);
             assertArrayEquals(new double[] { 3, 3, 5 }, dimensions, 1e-9);

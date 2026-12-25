@@ -28,6 +28,7 @@ import pl.kuba6000.gtnhextranerf.loader.LootLoader;
 import pl.kuba6000.gtnhextranerf.loader.RecipeLoader;
 import pl.kuba6000.gtnhextranerf.loot.runtime.LootAllowanceSync;
 import pl.kuba6000.gtnhextranerf.loot.runtime.ServerLootRuntime;
+import pl.kuba6000.gtnhextranerf.machines.AluminiumElectrolysisCell;
 import pl.kuba6000.gtnhextranerf.machines.Brainrotter;
 import pl.kuba6000.gtnhextranerf.machines.IronBathFurnace;
 import pl.kuba6000.gtnhextranerf.machines.ProgressionMachineNerf;
@@ -91,6 +92,7 @@ public class CommonProxy {
     public void init(FMLInitializationEvent event) {
         Brainrotter.registerMachine();
         IronBathFurnace.registerMachines();
+        AluminiumElectrolysisCell.registerMachine();
         if (Mods.OpenComputers.isModLoaded()) IronBathMeasurementDriver.register();
     }
 
@@ -142,6 +144,7 @@ public class CommonProxy {
                 runStartupStep(ProgressionMachineNerf::verifySpatialAssemblyLines);
             runStartupStep(Brainrotter::verify);
             runStartupStep(IronBathFurnace::verify);
+            runStartupStep(AluminiumElectrolysisCell::verify);
             if (AuditScope.VERIFY_NATIVE_LOOT_TABLES.isActive()) runStartupStep(LootLoader::verifyPublished);
         } catch (RuntimeException | Error failure) {
             startupFailure = failure;
