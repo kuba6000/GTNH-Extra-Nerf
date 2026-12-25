@@ -50,7 +50,8 @@ final class ElectrolysisCellGui extends BathGui<MTEElectrolysisCell> {
             () -> cell.status()
                 .ordinal());
         temperature = new IntSyncValue(() -> (int) cell.temperature());
-        contents = new IntSyncValue(() -> (int) Math.round(cell.contents()));
+        // The dust that completes a starting charge can overfill the bath by a fraction
+        contents = new IntSyncValue(() -> (int) Math.min(ElectrolysisCell.CAPACITY, Math.round(cell.contents())));
         composition = new IntSyncValue(
             () -> (int) Math.round(cell.aluminaFraction() * 100 / COMPOSITION_STEP) * COMPOSITION_STEP);
         powder = new IntSyncValue(() -> powderLevel(cell.powder()));

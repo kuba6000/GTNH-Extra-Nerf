@@ -56,7 +56,7 @@ import pl.kuba6000.gtnhextranerf.progression.MachineProgression;
 import pl.kuba6000.gtnhextranerf.progression.ProgressionTier;
 
 /** Builds the real multiblock and checks each power circuit, feed admission, tapping, persistence and the GUI. */
-@GameTestHolder("gtnhextranerfcelltests")
+@GameTestHolder(value = "gtnhextranerfcelltests", clientOnly = true)
 public final class ElectrolysisCellScenarios {
 
     private static final int X = 6144;
@@ -222,6 +222,35 @@ public final class ElectrolysisCellScenarios {
             })
             .thenIdle(2)
             .thenExecute(() -> check(!fixture.coilsGlow(), "Coils glow while switched off"))
+            .thenSucceed();
+    }
+
+    @GameTest(template = "gtnhextranerftests:native_fixture", timeoutTicks = 200)
+    public static void revokedCertificateClearsReadoutsAndCoils(GameTestHelper helper) {
+        Fixture fixture = new Fixture(helper, 512);
+        fixture.seed(150, 150, 0, 1200);
+        fixture.controller.enableWorking();
+        helper.startSequence()
+            .thenWaitUntil(() -> {
+                fixture.fill(fixture.heating);
+                fixture.fill(fixture.electrolysis);
+                helper.assertTrue(
+                    fixture.coilsGlow() && fixture.machine.electrolysisPower() > 0,
+                    "Waiting for a running cell");
+            })
+            .thenExecute(() -> {
+                // Restored within the step because certificates are shared by the whole world
+                MachineProgression.revoke(fixture.world, ProgressionTier.HV);
+                try {
+                    check(MachineProgression.isLocked(fixture.machine), "Cell kept running without its certificate");
+                    fixture.controller.updateEntity();
+                    check(fixture.machine.heatingPower() == 0, "Locked cell shows heating power");
+                    check(fixture.machine.electrolysisPower() == 0, "Locked cell shows electrolysis power");
+                    check(!fixture.coilsGlow(), "Locked cell keeps its coils lit");
+                } finally {
+                    MachineProgression.certify(fixture.world, ProgressionTier.HV);
+                }
+            })
             .thenSucceed();
     }
 

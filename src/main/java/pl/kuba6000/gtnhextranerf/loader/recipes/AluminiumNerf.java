@@ -4,6 +4,8 @@ import static gregtech.api.recipe.RecipeMaps.centrifugeNonCellRecipes;
 import static gregtech.api.recipe.RecipeMaps.centrifugeRecipes;
 import static gregtech.api.recipe.RecipeMaps.chemicalBathRecipes;
 import static gregtech.api.recipe.RecipeMaps.chemicalReactorRecipes;
+import static gregtech.api.recipe.RecipeMaps.electrolyzerNonCellRecipes;
+import static gregtech.api.recipe.RecipeMaps.electrolyzerRecipes;
 import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 import static gregtech.api.recipe.RecipeMaps.hammerRecipes;
 import static gregtech.api.recipe.RecipeMaps.maceratorRecipes;
@@ -49,6 +51,7 @@ public final class AluminiumNerf implements RecipeModule {
         registry.register(AuditScope.MODIFY_ALUMINIUM_OREBERRY_RECIPES, AluminiumNerf::modifyOreberries);
         registry.register(AuditScope.MODIFY_BAUXIA_LEAF_ALUMINIUM_RECIPES, AluminiumNerf::modifyBauxiaLeaves);
         registry.register(AuditScope.MODIFY_ALUMINIUM_COMB_RECIPES, AluminiumNerf::modifyCombs);
+        registry.register(AuditScope.REMOVE_ALUMINA_ELECTROLYSIS_RECIPES, AluminiumNerf::removeAluminaElectrolysis);
     }
 
     private static void removeIlmeniteChemicalBath(RecipeContext recipes) {
@@ -191,6 +194,22 @@ public final class AluminiumNerf implements RecipeModule {
                     RecipeChange.builder()
                         .itemOutputs(Materials.Aluminiumoxide.getDust(4))
                         .build());
+        }
+    }
+
+    /** Without Cryolite, Alumina is only a feedstock of the Aluminium Electrolysis Cell. */
+    private static void removeAluminaElectrolysis(RecipeContext recipes) {
+        RecipeMatch alumina = RecipeMatch.builder()
+            .itemInputs(Materials.Aluminiumoxide.getDust(5))
+            .itemOutputs(Materials.Aluminium.getDust(2))
+            .fluidInputs()
+            .fluidOutputs(Materials.Oxygen.getGas(3_000))
+            .duration(5 * SECONDS)
+            .eut(TierEU.RECIPE_HV)
+            .build();
+        for (RecipeMap<?> map : new RecipeMap<?>[] { electrolyzerRecipes, electrolyzerNonCellRecipes }) {
+            recipes.machine(map)
+                .removeExactly(alumina, 1);
         }
     }
 

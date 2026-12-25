@@ -336,6 +336,7 @@ catalog, including exact values and requirements, is
 - Raw Aluminum smelts only with Nitrogen and takes 5 minutes.
 - Aluminium Oreberries, Bauxia Leaves and Aluminium Combs yield Alumina instead of
   aluminium.
+- Electrolyzers no longer split Alumina into Aluminium Dust.
 - Ilmenite chemical baths and the Ruby Juice processing chain are removed.
 - Ilmenite blast-furnace batching doubles and adds Ilmenite Slag.
 - Ilmenite Slag centrifuging takes longer without adding Gallium.

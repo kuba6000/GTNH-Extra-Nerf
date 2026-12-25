@@ -14,7 +14,7 @@ import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
 import tconstruct.library.crafting.Smeltery;
 
-/** Checks that plants and bees supply Alumina instead of aluminium. */
+/** Checks that plants and bees supply Alumina, which Electrolyzers cannot turn into aluminium. */
 final class AluminiumSourceIntegrationTests {
 
     private AluminiumSourceIntegrationTests() {}
@@ -41,6 +41,10 @@ final class AluminiumSourceIntegrationTests {
         FluidStack combAcid = Materials.HydrochloricAcid.getFluid(384);
         yieldsAlumina(RecipeMaps.chemicalReactorRecipes, 4, combs, combAcid);
         yieldsAlumina(RecipeMaps.multiblockChemicalReactorRecipes, 4, combs, combAcid);
+
+        ItemStack[] alumina = { Materials.Aluminiumoxide.getDust(64) };
+        check(find(RecipeMaps.electrolyzerRecipes, alumina) == null, "Electrolyzers still split Alumina");
+        check(find(RecipeMaps.electrolyzerNonCellRecipes, alumina) == null, "Large Electrolyzers still split Alumina");
     }
 
     private static void yieldsAlumina(RecipeMap<?> map, int amount, ItemStack[] inputs, FluidStack... fluids) {

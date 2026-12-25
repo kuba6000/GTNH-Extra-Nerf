@@ -1056,7 +1056,7 @@ public final class IronBathScenarios {
             .defaultTimeoutTicks(2500)
             .server("prepare eight UHV hatches and Eternal coils", () -> {
                 Fixture f = fixture[0] = new Fixture(helper, true);
-                f.preparePaidRemelting(9);
+                f.preparePaidRemelting(9, true);
                 FakePlayer placer = FakePlayerFactory.getMinecraft(f.world);
                 Offset[] extra = { IronBathStructure.EXTRA_ENERGY, new Offset(9, -1, -2), new Offset(9, -1, 4),
                     new Offset(7, -1, 4), new Offset(10, -1, -1), new Offset(9, -1, -1) };
@@ -1111,7 +1111,7 @@ public final class IronBathScenarios {
         for (int tier : tiers) {
             scenario.server("prepare continuously supplied remelting at voltage tier " + tier, () -> {
                 fixture[0] = new Fixture(helper, true);
-                fixture[0].preparePaidRemelting(tier);
+                fixture[0].preparePaidRemelting(tier, false);
             })
                 .awaitServerAccelerated(
                     "measure sustained native remelting at voltage tier " + tier,
@@ -2271,6 +2271,7 @@ public final class IronBathScenarios {
         }
 
         private boolean meterRunning;
+        private int meterQueue;
         private long meterLastTick;
         private long meterTicks;
         private long meterEU;
@@ -2284,7 +2285,7 @@ public final class IronBathScenarios {
         private double meterNominalChargesPerTick;
         private MTEIronBathTap meterTap;
 
-        private void preparePaidRemelting(int tier) {
+        private void preparePaidRemelting(int tier, boolean fillTank) {
             controller.disableWorking();
             for (ProgressionTier certificate : ProgressionTier.values()) MachineProgression.certify(world, certificate);
             FakePlayer placer = FakePlayerFactory.getMinecraft(world);
@@ -2346,6 +2347,8 @@ public final class IronBathScenarios {
             meterNominalEUPerCharge = 24000 * model.getConsumption() / (120 * speed * empty.heatingEfficiency());
             meterHeatPerEU = IronBath.COLD_MELTING_HEAT_PER_INGOT / meterNominalEUPerCharge;
             meterNominalChargesPerTick = model.getConsumption() / meterNominalEUPerCharge;
+            // Queued metal shares the heat evenly, so an oversized queue would melt long after the window
+            meterQueue = fillTank ? Integer.MAX_VALUE : (int) Math.max(8, Math.ceil(100 * meterNominalChargesPerTick));
             supplyMeterFeed();
             meterLastTick = world.getTotalWorldTime();
             meterRunning = true;
@@ -2379,8 +2382,14 @@ public final class IronBathScenarios {
         }
 
         private void supplyMeterFeed() {
-            for (int slot = 0; slot < input.getSizeInventory(); slot++)
-                input.setInventorySlotContents(slot, GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Steel, 64));
+            int missing = Math.max(0, meterQueue - state().meltingItems());
+            for (int slot = 0; slot < input.getSizeInventory(); slot++) {
+                int amount = Math.min(64, missing);
+                input.setInventorySlotContents(
+                    slot,
+                    amount == 0 ? null : GTOreDictUnificator.get(OrePrefixes.ingot, Materials.Steel, amount));
+                missing -= amount;
+            }
             input.markDirty();
         }
 

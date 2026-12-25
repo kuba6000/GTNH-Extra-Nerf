@@ -183,6 +183,7 @@ public enum AuditScope implements AuditDefinition {
         .modified(1)
         .removed(1)
         .build()),
+    REMOVE_ALUMINA_ELECTROLYSIS_RECIPES(removed(2)),
     MODIFY_ALUMINIUM_COMB_RECIPES(Mods.Forestry::isModLoaded, modified(2)),
     RESTRICT_PRIMITIVE_BLAST_FURNACE_STEEL_FUELS(removed(39)),
     MODIFY_STEEL_BLAST_FURNACE_RECIPES(AuditExpectation.exact()

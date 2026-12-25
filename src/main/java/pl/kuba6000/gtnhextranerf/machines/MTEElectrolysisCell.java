@@ -288,6 +288,17 @@ public final class MTEElectrolysisCell extends MTEExtendedPowerMultiBlockBase<MT
         if (tick % 5 == 0) updateSurface(tile);
     }
 
+    @Override
+    public void onSetActive(boolean active) {
+        super.onSetActive(active);
+        // A revoked certificate stops the ticks that would otherwise clear the readouts and the coils
+        if (active || !MachineProgression.isLocked(this)) return;
+        heatingPower = 0;
+        electrolysisPower = 0;
+        lEUt = 0;
+        setCoilsGlowing(false);
+    }
+
     /** The inherited coil handling follows recipe progress, which this machine does not have. */
     private void setCoilsGlowing(boolean glowing) {
         if (glowing == (glowingCoils != null)) return;
@@ -377,7 +388,9 @@ public final class MTEElectrolysisCell extends MTEExtendedPowerMultiBlockBase<MT
                 ItemStack stack = inventory.getStackInSlot(slot);
                 if (stack == null || stack.stackSize <= 0) continue;
                 ItemData data = GTOreDictUnificator.getItemData(stack);
-                if (data == null || data.mPrefix != OrePrefixes.dust || data.mMaterial.mMaterial != material) continue;
+                if (data == null || !data.hasValidPrefixMaterialData()
+                    || data.mPrefix != OrePrefixes.dust
+                    || data.mMaterial.mMaterial != material) continue;
                 int accepted = material == Materials.Cryolite ? cell.acceptCryolite(stack.stackSize)
                     : cell.acceptAlumina(stack.stackSize);
                 if (accepted <= 0) continue;

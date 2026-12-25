@@ -881,6 +881,11 @@ Their base duration is 80% of the corresponding EBF duration: 72 seconds with
 Nitrogen and 112 seconds without gas for Aluminium dust, and 4 minutes with
 Nitrogen for Raw Aluminum.
 
+### Alumina electrolysis
+
+The recipe that splits 5 Alumina Dust into 2 Aluminium Dust and 3,000 L Oxygen is
+removed from both Electrolyzer maps.
+
 ### Plants and bees
 
 Aluminium plants and bees supply Alumina instead of aluminium:

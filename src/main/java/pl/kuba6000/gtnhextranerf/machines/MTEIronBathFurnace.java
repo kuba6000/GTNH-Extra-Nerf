@@ -73,6 +73,7 @@ import pl.kuba6000.gtnhextranerf.client.render.BathSurfaceRenderer;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronBath;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronBath.Surface;
 import pl.kuba6000.gtnhextranerf.machines.ironbath.IronProduct;
+import pl.kuba6000.gtnhextranerf.progression.MachineProgression;
 
 /** Native ports and structure around the persistent iron-bath process. */
 @IMetaTileEntity.SkipGenerateDescription
@@ -364,6 +365,15 @@ public final class MTEIronBathFurnace extends MTEExtendedPowerMultiBlockBase<MTE
     }
 
     @Override
+    public void onSetActive(boolean active) {
+        super.onSetActive(active);
+        // A revoked certificate stops the ticks that would otherwise clear the readouts
+        if (active || !MachineProgression.isLocked(this)) return;
+        actualPower = 0;
+        lEUt = 0;
+    }
+
+    @Override
     public void onPostTick(IGregTechTileEntity tile, long tick) {
         super.onPostTick(tile, tick);
         if (!tile.isServerSide()) return;
@@ -509,7 +519,9 @@ public final class MTEIronBathFurnace extends MTEExtendedPowerMultiBlockBase<MTE
                 if (stack == null || stack.stackSize <= 0) continue;
                 ItemData data = GTOreDictUnificator.getItemData(stack);
                 int accepted = 0;
-                if (data != null && data.mPrefix == OrePrefixes.dust && data.mMaterial.mMaterial == Materials.Calcite) {
+                if (data != null && data.hasValidPrefixMaterialData()
+                    && data.mPrefix == OrePrefixes.dust
+                    && data.mMaterial.mMaterial == Materials.Calcite) {
                     accepted = bath.acceptCalcite(stack.stackSize);
                 } else {
                     IronBath.Fuel fuel = IronBathFurnace.fuel(stack);
@@ -525,7 +537,8 @@ public final class MTEIronBathFurnace extends MTEExtendedPowerMultiBlockBase<MTE
 
     private int acceptMetal(ItemStack stack) {
         ItemData data = GTOreDictUnificator.getItemData(stack);
-        if (data == null || (data.mPrefix != OrePrefixes.ingot && data.mPrefix != OrePrefixes.dust)) return 0;
+        if (data == null || !data.hasValidPrefixMaterialData()
+            || (data.mPrefix != OrePrefixes.ingot && data.mPrefix != OrePrefixes.dust)) return 0;
         IronProduct product = IronBathFurnace.product(data.mMaterial.mMaterial);
         return product == null ? 0 : bath.acceptMetal(product, stack.stackSize, stack);
     }
