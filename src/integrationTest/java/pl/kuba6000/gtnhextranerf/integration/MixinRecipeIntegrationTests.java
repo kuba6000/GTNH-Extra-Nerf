@@ -52,6 +52,7 @@ final class MixinRecipeIntegrationTests {
         HeatingCoilIntegrationTests.verify();
         IndustrialRecipeIntegrationTests.verify();
         AlloyBlastSmelterIntegrationTests.verify();
+        AluminiumSourceIntegrationTests.verify();
         Ae2RecipeIntegrationTests.verify();
         WirelessPowerIntegrationTests.verify();
         verifyStaballoyCentrifuges();

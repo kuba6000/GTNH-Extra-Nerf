@@ -871,15 +871,28 @@ Seven alternative gas routes are removed:
 
 When TConstruct is present:
 
-- Nitrogen route duration increases from 60 to 90 seconds at MV and 1,300 K;
-- the no-gas route remains, but duration increases from 75 to 120 seconds and
-  heat rises from 1,300 to 1,600 K;
+- Raw Aluminum requires 1,000 L Nitrogen. Its duration increases from 60 seconds
+  to 5 minutes at MV and 1,300 K;
+- the no-gas route is removed;
 - the seven alternative noble-gas routes listed above are removed.
 
 The corresponding Alloy Blast Smelter routes follow the same gas restrictions.
 Their base duration is 80% of the corresponding EBF duration: 72 seconds with
-Nitrogen, 112 seconds without gas for Aluminium dust and 96 seconds without
-gas for TConstruct aluminium.
+Nitrogen and 112 seconds without gas for Aluminium dust, and 4 minutes with
+Nitrogen for Raw Aluminum.
+
+### Plants and bees
+
+Aluminium plants and bees supply Alumina instead of aluminium:
+
+- 9 Aluminium Oreberries macerate into 2 Alumina Dust instead of 1 Aluminium Dust;
+- Aluminium Oreberries no longer melt in the Fluid Extractor or the Smeltery;
+- 4 Bauxia Leaves with circuit 1 yield 4 Alumina Dust instead of 4 Purified
+  Aluminium Ore. The circuit 2 recipe for impure Aluminium dust is removed;
+- 4 Aluminium Combs yield 4 Alumina Dust instead of 4 Purified Aluminium Ore in
+  both Chemical Reactors.
+
+Bauxia Leaves still multiply Aluminium and Bauxite ores and still yield Bauxite at EV.
 
 ## Ilmenite, Rutile and Ruby processing
 

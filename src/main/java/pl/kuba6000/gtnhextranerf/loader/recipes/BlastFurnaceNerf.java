@@ -298,7 +298,18 @@ public final class BlastFurnaceNerf implements RecipeModule {
             2054,
             2054);
         removeObsoleteGasVariants(recipes, aluminiumDust, aluminiumIngot, TierEU.RECIPE_HV, 2054);
-        modifyAlloyBlastSmelterAluminium(recipes, aluminiumDust, TierEU.RECIPE_HV, 140 * SECONDS);
+        recipes.machine(alloyBlastSmelterRecipes)
+            .modifyOne(
+                alloySmelterAluminium(
+                    aluminiumDust,
+                    GTUtility.getIntegratedCircuit(1),
+                    null,
+                    75 * SECONDS,
+                    TierEU.RECIPE_HV),
+                RecipeChange.builder()
+                    .duration(smelterDuration(140 * SECONDS))
+                    .build());
+        modifyAlloyBlastSmelterAluminium(recipes, aluminiumDust, TierEU.RECIPE_HV, 90 * SECONDS);
     }
 
     private static void modifyIlmeniteEBF(RecipeContext recipes) {
@@ -362,30 +373,26 @@ public final class BlastFurnaceNerf implements RecipeModule {
             aluminiumIngot,
             Materials.Nitrogen.getGas(1_000),
             60 * SECONDS,
-            90 * SECONDS,
+            5 * MINUTES,
             TierEU.RECIPE_MV,
             1300);
-        replaceNoGasRecipe(
-            recipes,
-            tinkersAluminium,
-            aluminiumIngot,
-            75 * SECONDS,
-            2 * MINUTES,
-            TierEU.RECIPE_MV,
-            1300,
-            1600);
+        recipes.machine(blastFurnaceRecipes)
+            .removeExactly(noGasRecipe(tinkersAluminium, aluminiumIngot, 75 * SECONDS, TierEU.RECIPE_MV, 1300), 1);
         removeObsoleteGasVariants(recipes, tinkersAluminium, aluminiumIngot, TierEU.RECIPE_MV, 1300);
-        modifyAlloyBlastSmelterAluminium(recipes, tinkersAluminium, TierEU.RECIPE_MV, 120 * SECONDS);
+        recipes.machine(alloyBlastSmelterRecipes)
+            .removeExactly(
+                alloySmelterAluminium(
+                    tinkersAluminium,
+                    GTUtility.getIntegratedCircuit(1),
+                    null,
+                    75 * SECONDS,
+                    TierEU.RECIPE_MV),
+                1);
+        modifyAlloyBlastSmelterAluminium(recipes, tinkersAluminium, TierEU.RECIPE_MV, 5 * MINUTES);
     }
 
     private static void modifyAlloyBlastSmelterAluminium(RecipeContext recipes, ItemStack input, long eut,
-        int noGasDuration) {
-        recipes.machine(alloyBlastSmelterRecipes)
-            .modifyOne(
-                alloySmelterAluminium(input, GTUtility.getIntegratedCircuit(1), null, 75 * SECONDS, eut),
-                RecipeChange.builder()
-                    .duration(smelterDuration(noGasDuration))
-                    .build());
+        int nitrogenDuration) {
         recipes.machine(alloyBlastSmelterRecipes)
             .modifyOne(
                 alloySmelterAluminium(
@@ -395,7 +402,7 @@ public final class BlastFurnaceNerf implements RecipeModule {
                     60 * SECONDS,
                     eut),
                 RecipeChange.builder()
-                    .duration(smelterDuration(90 * SECONDS))
+                    .duration(smelterDuration(nitrogenDuration))
                     .build());
         RecipeMatch obsolete = RecipeMatch.anyOf(
             alloySmelterAluminium(
@@ -485,19 +492,23 @@ public final class BlastFurnaceNerf implements RecipeModule {
                     .build());
     }
 
+    private static RecipeMatch noGasRecipe(ItemStack input, ItemStack output, int duration, long eut, int heat) {
+        return RecipeMatch.builder()
+            .itemInputs(input, GTUtility.getIntegratedCircuit(1))
+            .itemOutputs(output)
+            .fluidInputs()
+            .fluidOutputs()
+            .duration(duration)
+            .eut(eut)
+            .specialValue(heat)
+            .build();
+    }
+
     private static void replaceNoGasRecipe(RecipeContext recipes, ItemStack input, ItemStack output, int oldDuration,
         int newDuration, long eut, int oldHeat, int newHeat) {
         recipes.machine(blastFurnaceRecipes)
             .modifyOne(
-                RecipeMatch.builder()
-                    .itemInputs(input, GTUtility.getIntegratedCircuit(1))
-                    .itemOutputs(output)
-                    .fluidInputs()
-                    .fluidOutputs()
-                    .duration(oldDuration)
-                    .eut(eut)
-                    .specialValue(oldHeat)
-                    .build(),
+                noGasRecipe(input, output, oldDuration, eut, oldHeat),
                 RecipeChange.builder()
                     .duration(newDuration)
                     .specialValue(newHeat)

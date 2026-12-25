@@ -3,26 +3,40 @@ package pl.kuba6000.gtnhextranerf.loader.recipes;
 import static gregtech.api.recipe.RecipeMaps.centrifugeNonCellRecipes;
 import static gregtech.api.recipe.RecipeMaps.centrifugeRecipes;
 import static gregtech.api.recipe.RecipeMaps.chemicalBathRecipes;
+import static gregtech.api.recipe.RecipeMaps.chemicalReactorRecipes;
+import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
+import static gregtech.api.recipe.RecipeMaps.hammerRecipes;
+import static gregtech.api.recipe.RecipeMaps.maceratorRecipes;
 import static gregtech.api.recipe.RecipeMaps.mixerNonCellRecipes;
 import static gregtech.api.recipe.RecipeMaps.mixerRecipes;
+import static gregtech.api.recipe.RecipeMaps.multiblockChemicalReactorRecipes;
 import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import static gregtech.api.util.GTRecipeBuilder.TICKS;
 
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+
+import com.dreammaster.tinkersConstruct.TConstructHelper;
 
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.Mods;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
+import gregtech.common.items.CombType;
+import gregtech.loaders.misc.GTBees;
 import pl.kuba6000.gtnhextranerf.audit.AuditScope;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeContext;
+import pl.kuba6000.gtnhextranerf.recipes.RecipeItems;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeModule;
 import pl.kuba6000.gtnhextranerf.recipes.RecipeRegistry;
+import pl.kuba6000.gtnhextranerf.recipes.RecipeValidationException;
 import pl.kuba6000.gtnhextranerf.recipes.machine.RecipeChange;
 import pl.kuba6000.gtnhextranerf.recipes.machine.RecipeMatch;
+import tconstruct.library.crafting.Smeltery;
 
 public final class AluminiumNerf implements RecipeModule {
 
@@ -32,6 +46,9 @@ public final class AluminiumNerf implements RecipeModule {
         registry.register(AuditScope.REMOVE_RUBY_JUICE_RECIPES, AluminiumNerf::removeRubyJuiceRecipes);
         registry
             .register(AuditScope.MODIFY_ILMENITE_SLAG_CENTRIFUGE_RECIPE, AluminiumNerf::modifyIlmeniteSlagCentrifuge);
+        registry.register(AuditScope.MODIFY_ALUMINIUM_OREBERRY_RECIPES, AluminiumNerf::modifyOreberries);
+        registry.register(AuditScope.MODIFY_BAUXIA_LEAF_ALUMINIUM_RECIPES, AluminiumNerf::modifyBauxiaLeaves);
+        registry.register(AuditScope.MODIFY_ALUMINIUM_COMB_RECIPES, AluminiumNerf::modifyCombs);
     }
 
     private static void removeIlmeniteChemicalBath(RecipeContext recipes) {
@@ -100,6 +117,80 @@ public final class AluminiumNerf implements RecipeModule {
         for (RecipeMap<?> map : new RecipeMap<?>[] { mixerRecipes, mixerNonCellRecipes }) {
             recipes.machine(map)
                 .removeExactly(mixer, 1);
+        }
+    }
+
+    private static void modifyOreberries(RecipeContext recipes) {
+        ItemStack oreberry = RecipeItems.requireModItem(Mods.TinkerConstruct, "oreBerries", 1, 4);
+        recipes.machine(fluidExtractionRecipes)
+            .removeExactly(
+                RecipeMatch.builder()
+                    .itemInputs(oreberry)
+                    .itemOutputs()
+                    .fluidInputs()
+                    .fluidOutputs(Materials.Aluminium.getMolten(16))
+                    .duration(2 * SECONDS)
+                    .eut(TierEU.RECIPE_HV)
+                    .build(),
+                1);
+        recipes.machine(maceratorRecipes)
+            .modifyOne(
+                RecipeMatch.builder()
+                    .itemInputs(GTUtility.copyAmount(9, oreberry))
+                    .itemOutputs(Materials.Aluminium.getDust(1))
+                    .fluidInputs()
+                    .fluidOutputs()
+                    .duration(15 * SECONDS)
+                    .eut(18)
+                    .build(),
+                RecipeChange.builder()
+                    .itemOutputs(Materials.Aluminiumoxide.getDust(2))
+                    .build());
+        // Smeltery melting would still cast oreberries into Raw Aluminum
+        TConstructHelper.removeMeltingRecipe(oreberry);
+        if (Smeltery.getSmelteryResult(oreberry) != null)
+            throw new RecipeValidationException("Aluminium Oreberries still melt in the Smeltery");
+    }
+
+    private static void modifyBauxiaLeaves(RecipeContext recipes) {
+        ItemStack leaves = RecipeItems.requireModItem(Mods.CropsNH, "materialLeaf", 4, 0);
+        recipes.machine(hammerRecipes)
+            .modifyOne(
+                bauxiaLeafRecipe(leaves, 1, OrePrefixes.crushedPurified),
+                RecipeChange.builder()
+                    .itemOutputs(Materials.Aluminiumoxide.getDust(4))
+                    .build());
+        recipes.machine(hammerRecipes)
+            .removeExactly(bauxiaLeafRecipe(leaves, 2, OrePrefixes.dustImpure), 1);
+    }
+
+    private static RecipeMatch bauxiaLeafRecipe(ItemStack leaves, int circuit, OrePrefixes product) {
+        return RecipeMatch.builder()
+            .itemInputs(leaves, GTUtility.getIntegratedCircuit(circuit))
+            .itemOutputs(GTOreDictUnificator.get(product, Materials.Aluminium, 4))
+            .fluidInputs(Materials.HydrochloricAcid.getFluid(768))
+            .fluidOutputs()
+            .duration(128)
+            .eut(96)
+            .build();
+    }
+
+    private static void modifyCombs(RecipeContext recipes) {
+        RecipeMatch combs = RecipeMatch.builder()
+            .itemInputs(GTBees.combs.getStackForType(CombType.ALUMINIUM, 4))
+            .itemOutputs(GTOreDictUnificator.get(OrePrefixes.crushedPurified, Materials.Aluminium, 4))
+            .fluidInputs(Materials.HydrochloricAcid.getFluid(384))
+            .fluidOutputs()
+            .duration(96)
+            .eut(24)
+            .build();
+        for (RecipeMap<?> map : new RecipeMap<?>[] { chemicalReactorRecipes, multiblockChemicalReactorRecipes }) {
+            recipes.machine(map)
+                .modifyOne(
+                    combs,
+                    RecipeChange.builder()
+                        .itemOutputs(Materials.Aluminiumoxide.getDust(4))
+                        .build());
         }
     }
 

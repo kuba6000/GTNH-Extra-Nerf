@@ -175,6 +175,15 @@ public enum AuditScope implements AuditDefinition {
     REMOVE_ILMENITE_CHEMICAL_BATH_RECIPES(removed(2)),
     REMOVE_RUBY_JUICE_RECIPES(removed(18)),
     MODIFY_ILMENITE_SLAG_CENTRIFUGE_RECIPE(modified(2)),
+    MODIFY_ALUMINIUM_OREBERRY_RECIPES(Mods.TinkerConstruct::isModLoaded, AuditExpectation.exact()
+        .modified(1)
+        .removed(1)
+        .build()),
+    MODIFY_BAUXIA_LEAF_ALUMINIUM_RECIPES(Mods.CropsNH::isModLoaded, AuditExpectation.exact()
+        .modified(1)
+        .removed(1)
+        .build()),
+    MODIFY_ALUMINIUM_COMB_RECIPES(Mods.Forestry::isModLoaded, modified(2)),
     RESTRICT_PRIMITIVE_BLAST_FURNACE_STEEL_FUELS(removed(39)),
     MODIFY_STEEL_BLAST_FURNACE_RECIPES(AuditExpectation.exact()
         .modified(5)
@@ -186,8 +195,8 @@ public enum AuditScope implements AuditDefinition {
         .removed(15)
         .build()),
     MODIFY_TINKERS_ALUMINIUM_BLAST_FURNACE_RECIPES(Mods.TinkerConstruct::isModLoaded, AuditExpectation.exact()
-        .modified(4)
-        .removed(14)
+        .modified(2)
+        .removed(16)
         .build()),
     MODIFY_ILMENITE_BLAST_FURNACE_RECIPE(modified(1)),
     MODIFY_TITANIUM_BLAST_FURNACE_RECIPE(modified(1)),

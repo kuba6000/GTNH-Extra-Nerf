@@ -23,8 +23,15 @@ final class AlloyBlastSmelterIntegrationTests {
 
     static void verify() {
         verifySteel();
-        verifyAluminium(Materials.Aluminium.getDust(1));
-        verifyAluminium(IngredientFactory.getModItem("TConstruct", "materials", 1, 12));
+        ItemStack dust = Materials.Aluminium.getDust(1);
+        verifyAluminium(dust);
+        equivalentSmelting(
+            "aluminium without gas",
+            new ItemStack[] { dust, GTUtility.getIntegratedCircuit(1) },
+            Materials.Aluminium.getMolten(144));
+        ItemStack raw = IngredientFactory.getModItem("TConstruct", "materials", 1, 12);
+        verifyAluminium(raw);
+        verifyRawAluminiumNeedsNitrogen(raw);
     }
 
     static void verifySteel() {
@@ -93,8 +100,6 @@ final class AlloyBlastSmelterIntegrationTests {
     }
 
     private static void verifyAluminium(ItemStack input) {
-        ItemStack[] noGas = { input, GTUtility.getIntegratedCircuit(1) };
-        equivalentSmelting("aluminium without gas", noGas, Materials.Aluminium.getMolten(144));
         ItemStack[] withGas = { input, GTUtility.getIntegratedCircuit(11) };
         equivalentSmelting(
             "aluminium with nitrogen",
@@ -109,6 +114,20 @@ final class AlloyBlastSmelterIntegrationTests {
             check(
                 find(RecipeMaps.alloyBlastSmelterRecipes, withGas, gas) == null,
                 "Alloy Blast Smelter retained a removed aluminium gas route: " + gas.getUnlocalizedName());
+        }
+    }
+
+    private static void verifyRawAluminiumNeedsNitrogen(ItemStack raw) {
+        GTRecipe nitrogen = find(
+            RecipeMaps.blastFurnaceRecipes,
+            new ItemStack[] { raw, GTUtility.getIntegratedCircuit(11) },
+            Materials.Nitrogen.getGas(1_000));
+        check(nitrogen != null && nitrogen.mDuration == 6_000, "Raw Aluminum must smelt for five minutes");
+        for (RecipeMap<?> map : new RecipeMap<?>[] { RecipeMaps.blastFurnaceRecipes,
+            RecipeMaps.alloyBlastSmelterRecipes }) {
+            check(
+                find(map, new ItemStack[] { raw, GTUtility.getIntegratedCircuit(1) }) == null,
+                map.unlocalizedName + " still smelts Raw Aluminum without gas");
         }
     }
 

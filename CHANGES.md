@@ -333,8 +333,9 @@ catalog, including exact values and requirements, is
 - The Alumina + Cryolite blast-furnace recipe takes 20 minutes.
 - Nitrogen and no-gas routes take longer; seven alternative
   gas variants are removed.
-- TConstruct Aluminium receives corresponding duration/heat changes and loses
-  seven alternative gas routes, but keeps its no-gas route.
+- Raw Aluminum smelts only with Nitrogen and takes 5 minutes.
+- Aluminium Oreberries, Bauxia Leaves and Aluminium Combs yield Alumina instead of
+  aluminium.
 - Ilmenite chemical baths and the Ruby Juice processing chain are removed.
 - Ilmenite blast-furnace batching doubles and adds Ilmenite Slag.
 - Ilmenite Slag centrifuging takes longer without adding Gallium.
@@ -378,9 +379,8 @@ catalog, including exact values and requirements, is
 
 ## Removed historical claims
 
-The current source does not contain the previously documented shears patch,
-circuit-9 small Plutonium recipe, or removal of the TConstruct no-gas
-Aluminium route.
+The current source does not contain the previously documented shears patch
+or circuit-9 small Plutonium recipe.
 
 ## Audit lifecycle refactor
 
