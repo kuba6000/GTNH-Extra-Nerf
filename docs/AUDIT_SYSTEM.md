@@ -26,6 +26,7 @@ AuditExpectation exact = AuditExpectation.exact()
     .build(); // also requires zero removals
 
 AuditExpectation family = AuditExpectation.atLeastModified(1);
+AuditExpectation bulk = AuditExpectation.atLeast(300, 1, 1000); // modified, added, removed
 AuditExpectation paired = AuditExpectation.addedPerModification();
 ```
 

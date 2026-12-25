@@ -1,6 +1,7 @@
 package pl.kuba6000.gtnhextranerf.recipes.machine;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -53,6 +54,16 @@ public final class MachineRecipes {
 
     public void removeExactly(Predicate<GTRecipe> signature, int expectedCount) {
         editor.removeExactly(signature, expectedCount);
+    }
+
+    /** Lists the currently staged recipes that match. */
+    public List<GTRecipe> select(Predicate<GTRecipe> selector) {
+        return editor.select(selector);
+    }
+
+    /** For callers that already selected the originals from this map. */
+    public void removeKnown(Collection<GTRecipe> originals) {
+        editor.removeKnown(originals);
     }
 
     public GTRecipe requireExactlyOne(Predicate<GTRecipe> signature) {

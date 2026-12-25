@@ -1,6 +1,7 @@
 package pl.kuba6000.gtnhextranerf.recipes;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -34,6 +35,26 @@ public final class RecipeEditor<T> {
         recipes.removeIf(removedIdentities::contains);
         positions = null;
         removed += matches.size();
+    }
+
+    /** Lists the currently staged recipes that match, for changes that apply to a whole family of recipes. */
+    public List<T> select(Predicate<T> selector) {
+        return recipes.stream()
+            .filter(selector)
+            .collect(Collectors.toList());
+    }
+
+    /** Removes already selected recipes by identity, rejecting absent or repeated references. */
+    public void removeKnown(Collection<T> targets) {
+        Set<T> removedIdentities = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (T target : targets) {
+            Integer position = positions().get(target);
+            if (position == null || position < 0 || !removedIdentities.add(target))
+                throw new RecipeValidationException(store.name() + ": expected one occurrence of the known recipe");
+        }
+        recipes.removeIf(removedIdentities::contains);
+        positions = null;
+        removed += removedIdentities.size();
     }
 
     public T requireExactlyOne(Predicate<T> selector) {
@@ -96,9 +117,7 @@ public final class RecipeEditor<T> {
 
     private List<T> selectExactly(Predicate<T> selector, int expectedCount) {
         if (expectedCount < 0) throw new IllegalArgumentException("Expected count cannot be negative");
-        List<T> matches = recipes.stream()
-            .filter(selector)
-            .collect(Collectors.toList());
+        List<T> matches = select(selector);
         if (matches.size() != expectedCount) {
             throw new RecipeValidationException(
                 store.name() + ": expected " + expectedCount + " matches, observed " + matches.size());

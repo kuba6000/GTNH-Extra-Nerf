@@ -129,13 +129,8 @@ public final class IronBathMaterialScenarios {
             assertCasting(helper, metal, OrePrefixes.itemCasing, ItemList.Shape_Mold_Casing, 72);
             assertCasting(helper, metal, OrePrefixes.gearGt, ItemList.Shape_Mold_Gear, 576);
             assertCasting(helper, metal, OrePrefixes.gearGtSmall, ItemList.Shape_Mold_Gear_Small, 144);
-            assertCasting(helper, metal, OrePrefixes.rotor, ItemList.Shape_Mold_Rotor, 612);
-            assertCasting(helper, metal, OrePrefixes.ring, ItemList.Shape_Mold_Ring, 36);
-            assertCasting(helper, metal, OrePrefixes.screw, ItemList.Shape_Mold_Screw, 18);
-            assertCasting(helper, metal, OrePrefixes.stick, ItemList.Shape_Mold_Rod, 72);
-            assertCasting(helper, metal, OrePrefixes.bolt, ItemList.Shape_Mold_Bolt, 18);
             assertCasting(helper, metal, OrePrefixes.round, ItemList.Shape_Mold_Round, 16);
-            assertCasting(helper, metal, OrePrefixes.stickLong, ItemList.Shape_Mold_Rod_Long, 144);
+            assertCasting(helper, metal, OrePrefixes.stickLong, ItemList.Shape_Mold_Rod_Long, 180);
             assertCasting(helper, metal, OrePrefixes.turbineBlade, ItemList.Shape_Mold_Turbine_Blade, 864);
         }
         helper.succeed();
@@ -150,7 +145,7 @@ public final class IronBathMaterialScenarios {
             .find();
         ItemStack part = GTOreDictUnificator.get(prefix, metal, 1);
         helper.assertTrue(
-            casting != null && casting.mOutputs.length == 1
+            casting != null && casting.mOutputs.length >= 1
                 && casting.mOutputs[0].stackSize == 1
                 && casting.mOutputs[0].isItemEqual(part)
                 && casting.mFluidInputs.length == 1

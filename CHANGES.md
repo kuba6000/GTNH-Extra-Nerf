@@ -4,6 +4,13 @@ This file is a concise summary of the active ruleset. The complete canonical
 catalog, including exact values and requirements, is
 [`docs/NERFS.md`](docs/NERFS.md).
 
+## Extruder and Fluid Solidifier
+
+- **Existing worlds:** AE2 patterns and automation that extrude or cast rods, bolts, screws, rings or rotors stop working. Encode new patterns for the recipes below.
+- The Extruder and Fluid Solidifier make long rods instead of rods and tubes instead of rings. Rods, bolts and rings are cut, screws are turned and rotors are assembled.
+- Casting long rods, tubes and pipes takes 25% more metal, which returns as dust in a second output slot.
+- Extruding long rods, tubes and pipes takes 1.5 times as long as melting and casting them.
+
 ## Universal Wireless Terminal
 
 - Crafting the Universal Wireless Terminal also consumes one ME Processing Pattern Terminal

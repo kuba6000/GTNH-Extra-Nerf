@@ -1,5 +1,7 @@
 package pl.kuba6000.gtnhextranerf.loader;
 
+import gregtech.api.recipe.RecipeMaps;
+import gregtech.loaders.postload.recipes.FakeCuttingRecipes;
 import pl.kuba6000.gtnhextranerf.GTNHExtraNerf;
 import pl.kuba6000.gtnhextranerf.audit.AuditManager;
 import pl.kuba6000.gtnhextranerf.loader.recipes.Ae2AssemblyLineRecipes;
@@ -12,6 +14,7 @@ import pl.kuba6000.gtnhextranerf.loader.recipes.CraftingNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.IntergalacticRecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.IronBathAlloyRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.IronBathMetalProcessingRecipes;
+import pl.kuba6000.gtnhextranerf.loader.recipes.MetalShapingRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.ProgressionRecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.SlimeRecipeNerf;
 import pl.kuba6000.gtnhextranerf.machines.AluminiumElectrolysisCell;
@@ -44,8 +47,17 @@ public final class RecipeLoader {
                     .register(new AluminiumElectrolysisCell())
                     .register(new IronBathAlloyRecipes())
                     .register(new IronBathMetalProcessingRecipes())
+                    .register(new MetalShapingRecipes())
                     .run();
         Ae2AssemblyLineRecipes.register();
+        refreshCutterDisplay();
+    }
+
+    /** NEI shows cutting recipes from a merged copy that dreamcraft builds before this mod adds its own. */
+    private static void refreshCutterDisplay() {
+        RecipeMaps.cutterFakeRecipes.getBackend()
+            .clearRecipes();
+        new FakeCuttingRecipes().run();
     }
 
 }

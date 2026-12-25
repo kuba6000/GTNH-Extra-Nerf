@@ -29,6 +29,11 @@ public enum Mixin implements IMixins {
         .addExcludedMod(GT6)
         .setPhase(LATE)),
 
+    SolidifierOutputs(new MixinBuilder().addCommonMixins("MixinSolidifierOutputs", "MixinSolidifierRecipeMap")
+        .addRequiredMod(GT5U)
+        .addExcludedMod(GT6)
+        .setPhase(LATE)),
+
     ArcaneCraftingRemainders(new MixinBuilder().addCommonMixins("MixinArcaneCraftingRemainders")
         .addRequiredMod(TargetedMod.THAUMCRAFT)
         .setPhase(LATE)),

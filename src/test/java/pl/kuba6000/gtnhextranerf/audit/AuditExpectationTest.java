@@ -11,6 +11,9 @@ class AuditExpectationTest {
         AuditExpectation minimum = AuditExpectation.atLeastModified(1);
         assertTrue(minimum.accepts(new AuditCounts(2, 4, 3)));
         assertFalse(minimum.accepts(new AuditCounts(0, 4, 3)));
+        AuditExpectation bulk = AuditExpectation.atLeast(2, 1, 0);
+        assertTrue(bulk.accepts(new AuditCounts(3, 1, 5)));
+        assertFalse(bulk.accepts(new AuditCounts(3, 0, 5)));
         AuditExpectation paired = AuditExpectation.addedPerModification();
         assertTrue(paired.accepts(new AuditCounts(3, 3, 0)));
         assertFalse(paired.accepts(new AuditCounts(0, 0, 0)));

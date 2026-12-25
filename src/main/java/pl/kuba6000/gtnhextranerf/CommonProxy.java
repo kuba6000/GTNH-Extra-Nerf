@@ -23,6 +23,7 @@ import pl.kuba6000.gtnhextranerf.audit.AuditScope;
 import pl.kuba6000.gtnhextranerf.integration.opencomputers.IronBathMeasurementDriver;
 import pl.kuba6000.gtnhextranerf.items.BlightedSoybean;
 import pl.kuba6000.gtnhextranerf.items.MagicnetizedRods;
+import pl.kuba6000.gtnhextranerf.items.Tubes;
 import pl.kuba6000.gtnhextranerf.loader.ComponentLoader;
 import pl.kuba6000.gtnhextranerf.loader.LootLoader;
 import pl.kuba6000.gtnhextranerf.loader.RecipeLoader;
@@ -103,6 +104,8 @@ public class CommonProxy {
     }
 
     public void loadComplete(FMLLoadCompleteEvent event) {
+        // Items need this mod as the active container, so they cannot wait for GT's queue below.
+        runStartupStep(Tubes::register);
         // GT can receive LoadComplete after us. NHCore's Space Assembler recipes are added in this queue.
         if (GregTechAPI.sGTCompleteLoad != null) {
             GregTechAPI.sGTCompleteLoad.add(this::finishRecipeLoading);

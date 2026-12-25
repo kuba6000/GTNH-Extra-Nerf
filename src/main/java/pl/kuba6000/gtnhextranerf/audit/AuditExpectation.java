@@ -27,6 +27,24 @@ public interface AuditExpectation {
         };
     }
 
+    /** For changes to whole recipe families, whose exact size follows the pack's material list. */
+    static AuditExpectation atLeast(int modified, int added, int removed) {
+        AuditCounts minimum = new AuditCounts(modified, added, removed);
+        return new AuditExpectation() {
+
+            @Override
+            public boolean accepts(AuditCounts counts) {
+                return counts.modified() >= minimum.modified() && counts.added() >= minimum.added()
+                    && counts.removed() >= minimum.removed();
+            }
+
+            @Override
+            public String describe() {
+                return "at least " + minimum;
+            }
+        };
+    }
+
     static AuditExpectation addedPerModification() {
         return new AuditExpectation() {
 

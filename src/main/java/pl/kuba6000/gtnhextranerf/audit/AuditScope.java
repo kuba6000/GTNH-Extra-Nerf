@@ -18,6 +18,12 @@ public enum AuditScope implements AuditDefinition {
         .added(1)
         .build()),
     EXPAND_ASSEMBLER_OUTPUTS(modified(13)),
+    EXPAND_SOLIDIFIER_OUTPUTS(modified(13)),
+    REPLACE_SHAPED_RODS_WITH_LONG_RODS(AuditExpectation.atLeast(300, 1, 1000)),
+    REPLACE_SHAPED_RINGS_WITH_TUBES(AuditExpectation.atLeast(600, 1200, 0)),
+    REMOVE_SHAPED_ROTORS(AuditExpectation.atLeastRemoved(400)),
+    ADD_CASTING_WASTE(AuditExpectation.atLeastModified(600)),
+    SLOW_EXTRUDED_PIPES(AuditExpectation.atLeastModified(250)),
     ADD_AUTOMATED_MANASTEEL_ROD(AuditExpectation.exact()
         .added(1)
         .build()),

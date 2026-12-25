@@ -522,3 +522,4 @@ gtnhextranerf.electrolysis_cell.tooltip.beam=1+ in place of any anode beam casin
 gtnhextranerf.electrolysis_cell.tooltip.ports=Any casing beside the controller
 
 chat.warptheory.gtnhextranerf.chicken_jockeys=The poultrygeist has come for you.
+gt.oreprefix.material_tube=%s Tube

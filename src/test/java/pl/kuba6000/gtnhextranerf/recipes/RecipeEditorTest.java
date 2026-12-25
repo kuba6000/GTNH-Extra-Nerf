@@ -131,4 +131,26 @@ class RecipeEditorTest {
             assertEquals(Arrays.asList("old", "existing"), store.snapshot());
         }
     }
+
+    @Test
+    void knownRemovalsUseIdentityAndRejectUnknownOrRepeatedTargets() {
+        String first = new String("equal");
+        String second = new String("equal");
+        RecipeTransactionTest.MemoryStore store = new RecipeTransactionTest.MemoryStore(first, second, "other");
+        RecipeTransaction.Result result = RecipeTransaction.execute(transaction -> {
+            RecipeEditor<String> editor = transaction.edit(store);
+            assertEquals(Arrays.asList(first, second), editor.select("equal"::equals));
+            assertThrows(
+                RecipeValidationException.class,
+                () -> editor.removeKnown(Arrays.asList(first, new String("equal"))));
+            assertThrows(RecipeValidationException.class, () -> editor.removeKnown(Arrays.asList(first, first)));
+            editor.removeKnown(Arrays.asList(first));
+        });
+        assertEquals(Arrays.asList("equal", "other"), store.snapshot());
+        assertSame(
+            second,
+            store.snapshot()
+                .get(0));
+        assertEquals(1, result.removed());
+    }
 }

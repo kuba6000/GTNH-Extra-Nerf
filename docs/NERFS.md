@@ -768,6 +768,66 @@ The four Resistor variants for Coal, Carbon, Charcoal and Lignite remain.
 Existing Sticky Resin recipes and the pre-existing fluid-glue Assembler route
 are not changed.
 
+## Extruder and Fluid Solidifier
+
+The Extruder is lossless but slow. The Fluid Solidifier is faster but wastes
+metal in the mold. Smaller parts are cut, turned or assembled. This applies to
+every material and to every machine that uses the two recipe maps.
+
+| Part | How it is made |
+| --- | --- |
+| Rod | Extrude or cast a long rod, then cut it into 2 rods |
+| Bolt | Cut a rod into 4 bolts |
+| Screw | Turn a bolt on a Lathe |
+| Ring | Extrude or cast a tube, then cut it into 4 rings |
+| Rotor | Assemble 4 plates, a ring and molten solder |
+
+- Extruder Shape (Rod) turns 1 ingot into 1 long rod instead of 2 rods
+- Extruder Shape (Ring) turns 1 ingot into 1 tube instead of 4 rings
+- Mold (Ring) casts a tube
+- The Extruder no longer makes bolts and rotors
+- The Fluid Solidifier no longer casts rods, bolts, screws and rotors
+
+A tube is a new item. Cutting one takes 3 times as long and 3 times as much
+coolant as cutting a long rod of the same material. It macerates into 1 dust and
+melts into 144 mB.
+
+Materials that had no recipe for one of the cutting or turning steps receive
+one. Rhugnor has no rods, so its bolts keep their original recipes.
+
+### Casting waste
+
+Casting takes 25% more metal, rounded down to whole tiny piles of dust. The Fluid
+Solidifier has a second output slot, where the extra metal returns as dust. A
+material without dust loses it.
+
+| Cast part | Metal | Returned dust |
+| --- | --- | --- |
+| Long rod, tube | 180 mB | 1 small pile |
+| Tiny pipe | 88 mB | 1 tiny pile |
+| Small pipe | 180 mB | 1 small pile |
+| Normal pipe | 540 mB | 3 small piles |
+| Large pipe | 1,080 mB | 6 small piles |
+| Huge pipe | 2,160 mB | 3 dust |
+
+Ingots, nuggets, blocks and plates have no casting waste.
+
+### Extruding time
+
+Extruding takes 1.5 times as long as melting and casting the same amount of metal.
+EU/t is unchanged. A recipe that already took longer keeps its time.
+
+| Extruded part | Time |
+| --- | --- |
+| Long rod, tube | 25 seconds |
+| 2 tiny pipes | 5 seconds |
+| Small pipe | 5 seconds |
+| Normal pipe | 13 seconds |
+| Large pipe | 26 seconds |
+| Huge pipe | 51 seconds |
+
+Wire and tool heads keep their times.
+
 ## Cable assembly
 
 Five GregTech cable assembler families receive an additional

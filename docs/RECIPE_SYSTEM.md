@@ -303,6 +303,9 @@ all GT recipe maps. Keep that traversal local while it is the only consumer.
 If another global rule is introduced, first consolidate both rules into one
 shared traversal and batch their work; do not add a second independent global scan.
 
+To change a whole recipe family, select it once with `MachineRecipes.select` and
+pass the results to `modifyKnownOne` or `removeKnown`.
+
 When a caller already has a recipe from a map, use `MachineRecipes.modifyKnownOne`
 rather than a predicate that searches for the same reference. The editor builds
 an identity-to-position index lazily, updates it on replacements/additions and

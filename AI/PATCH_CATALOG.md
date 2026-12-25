@@ -145,6 +145,45 @@ changes. `MagicnetizedRodIntegrationTests`, exposed through the Horizon-QA
 consumption, motor routes across recipe maps, native machine processing and
 pending-output persistence.
 
+## Metal shaping
+
+`MetalShapingRecipes` is registered after every other recipe module, so it also
+transforms the Cast Iron castings added by `IronBathFurnace`. It selects whole
+recipe families by shape item and output form.
+
+- `REPLACE_SHAPED_RODS_WITH_LONG_RODS` modifies extruded rods and removes extruded
+  bolts and cast rods, bolts and screws. It first adds missing cutting and Lathe
+  recipes. Missing long rod cuts use GregTech's `ProcessingStickLong` formula with
+  the mass derived from the native extruding time
+- `REPLACE_SHAPED_RINGS_WITH_TUBES` modifies ring recipes and derives tube cutting,
+  maceration and melting from the long rod of the same material
+- `REMOVE_SHAPED_ROTORS` removes extruded and cast rotors
+- `ADD_CASTING_WASTE` changes long rods and fluid pipes
+- `SLOW_EXTRUDED_PIPES` changes extruding times
+
+A removal fails validation when the replacement machine does not make the same
+part. Counts are minimums because the material list differs between pack versions.
+
+`MaterialParts` finds another form of the same material. It prefers GregTech's
+item association and then uses OreDictionary names, which also cover BartWorks and
+GT++. Names starting with `Any` are ignored because they group several materials.
+
+`Tubes` registers one item per ring output of the two recipe maps, named
+`tube_<material>`. Registration runs directly in this mod's `loadComplete`. Recipes
+exist by then, FML has not frozen the registries, and GregTech's later callback
+queue would register the items under GregTech's mod ID. The items share one
+greyscale texture.
+
+`MixinSolidifierOutputs` and `MixinSolidifierRecipeMap` give the Fluid Solidifier
+two item outputs in the same way as the Assembling Machine.
+`EXPAND_SOLIDIFIER_OUTPUTS` audits both changes.
+
+NEI shows cutting recipes from `cutterFakeRecipes`, which dreamcraft builds before
+this mod changes recipes. `RecipeLoader` rebuilds that map after all modules.
+
+`MetalShapingScenarios` checks exact Titanium recipes, follows every shaped part of
+every material to its finished form and runs casting and cutting in native machines.
+
 ## Audit conventions
 
 `MixinVoidMinerFluids` replaces the old tier-based rejection with a consumption
