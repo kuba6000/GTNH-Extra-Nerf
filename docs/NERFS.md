@@ -865,6 +865,17 @@ Magnetic Neodymium and Magnetic Samarium shatter into plain dust. Two brittle ro
 can no longer be hammered into a long rod by hand. To make a magnetic rod, cast a
 plain one and magnetize it in the Polarizer.
 
+## Rocket fuel
+
+Cetane-Boosted Diesel no longer fuels rockets. In GTNH it works in Tier 1, Tier 2
+and Cargo Rockets. These rockets now need RP-1 Rocket Fuel or a better one. RP-1
+Rocket Fuel is made in a Chemical Plant with Clean Stainless Steel Machine Casings
+on HV.
+
+The Moon Buggy still accepts Cetane-Boosted Diesel. Fuel already loaded into a
+rocket stays there. The rocket tier is no longer shown in the tooltip of
+Cetane-Boosted Diesel containers.
+
 ## Cable assembly
 
 Five GregTech cable assembler families receive an additional

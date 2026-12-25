@@ -14,6 +14,11 @@ catalog, including exact values and requirements, is
 - Casting rods, long rods, tubes, pipes and gears takes 25% more metal, which returns as dust in a second output slot.
 - Extruding long rods, tubes and pipes takes 1.5 times as long as melting and casting them.
 
+## Rocket fuel
+
+- Cetane-Boosted Diesel no longer fuels rockets. Tier 1, Tier 2 and Cargo Rockets need RP-1 Rocket Fuel or better. The Moon Buggy still accepts it.
+- **Existing worlds:** A Fuel Loader filled with Cetane-Boosted Diesel stops fueling rockets. Break and replace it to empty its tank.
+
 ## Universal Wireless Terminal
 
 - Crafting the Universal Wireless Terminal also consumes one ME Processing Pattern Terminal

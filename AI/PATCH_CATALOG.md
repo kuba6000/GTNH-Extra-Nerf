@@ -196,6 +196,18 @@ this mod changes recipes. `RecipeLoader` rebuilds that map after all modules.
 `MetalShapingScenarios` checks exact Titanium and brittle recipes, follows every shaped part of
 every material to its finished form and runs casting and cutting in native machines.
 
+## Rocket fuel
+
+`RocketFuelNerf` removes `nitrofuel` from Galacticraft's `RocketFuels` for the Tier 1,
+Tier 2 and Cargo Rockets. It runs in the load-complete recipe step because
+Galacticraft registers its fuels in post-initialization. `REMOVE_CBD_ROCKET_FUEL`
+requires all three removals. The Buggy entry stays, so the Fuel Loader still
+accepts the fluid.
+
+`MixinRocketFuelTooltip` hides the rocket tier that Galacticraft adds to containers
+of this fluid. `RocketFuelScenarios` checks the rockets and
+`RocketFuelTooltipScenarios` checks the tooltip.
+
 ## Audit conventions
 
 `MixinVoidMinerFluids` replaces the old tier-based rejection with a consumption

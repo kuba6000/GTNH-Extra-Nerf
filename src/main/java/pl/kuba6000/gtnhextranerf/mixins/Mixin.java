@@ -298,6 +298,9 @@ public enum Mixin implements IMixins {
         .addRequiredMod(GT5U)
         .addExcludedMod(GT6)
         .setPhase(LATE)),
+    RocketFuelTooltip(new MixinBuilder().addClientMixins("MixinRocketFuelTooltip")
+        .addRequiredMod(TargetedMod.GALACTICRAFT)
+        .setPhase(LATE)),
     AssemblyLine(new MixinBuilder().addCommonMixins("MixinAssemblyLineRecipes")
         .addRequiredMod(GT5U)
         .addExcludedMod(GT6)

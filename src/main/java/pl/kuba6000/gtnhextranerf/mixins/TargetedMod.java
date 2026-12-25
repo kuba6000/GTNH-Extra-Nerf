@@ -11,6 +11,7 @@ public enum TargetedMod implements ITargetMod {
     GT6("gregtech.asm.GT_ASM", "gregapi"), // Can be used to exclude GT6 from the GT5U target.
     DREAMCRAFT("com.dreammaster.coremod.DreamCoreMod", "dreamcraft"),
     FORESTRY("Forestry"),
+    GALACTICRAFT("GalacticraftCore"),
     GOODGENERATOR("goodgenerator"),
     APPLIED_ENERGISTICS_2("appliedenergistics2"),
     EXTRA_UTILITIES("ExtraUtilities"),

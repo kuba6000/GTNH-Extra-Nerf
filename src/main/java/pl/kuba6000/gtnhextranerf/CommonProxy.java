@@ -20,6 +20,7 @@ import gregtech.api.enums.Mods;
 import pl.kuba6000.gtnhextranerf.audit.AuditManager;
 import pl.kuba6000.gtnhextranerf.audit.AuditReport;
 import pl.kuba6000.gtnhextranerf.audit.AuditScope;
+import pl.kuba6000.gtnhextranerf.integration.galacticraft.RocketFuelNerf;
 import pl.kuba6000.gtnhextranerf.integration.opencomputers.IronBathMeasurementDriver;
 import pl.kuba6000.gtnhextranerf.items.BlightedSoybean;
 import pl.kuba6000.gtnhextranerf.items.MagicnetizedRods;
@@ -133,6 +134,7 @@ public class CommonProxy {
             runStartupStep(MagicnetizedRods::registerArcaneRecipe);
             if (AuditScope.MODIFY_OTHER_METAL_TRANSMUTATIONS.isActive()) runStartupStep(MetalDuplication::verify);
             runStartupStep(RecipeLoader::run);
+            if (AuditScope.REMOVE_CBD_ROCKET_FUEL.isActive()) runStartupStep(RocketFuelNerf::apply);
             runStartupStep(RawMachineCasings::verify);
             runStartupStep(ProgressionMachineNerf::verifyFusion);
             runStartupStep(ProgressionMachineNerf::verifyOzone);
