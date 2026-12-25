@@ -104,6 +104,41 @@ public final class IronBathScenarios {
     private IronBathScenarios() {}
 
     @GameTest(template = "native_fixture", timeoutTicks = 600)
+    public static void bathWaitsForTheFirstStructureCheck(GameTestHelper helper) {
+        ClientTest.scenario(helper)
+            .server("tick an unformed furnace through its start-up delay", () -> {
+                Fixture f = new Fixture(helper);
+                NBTTagCompound saved = new NBTTagCompound();
+                f.machine.saveNBTData(saved);
+                saved.getCompoundTag("IronBath")
+                    .setDouble(
+                        "Heat",
+                        f.state()
+                            .heatDemand(1600));
+                f.machine.loadNBTData(saved);
+                f.world.setBlockToAir(
+                    X + IronBathStructure.MAINTENANCE.x(),
+                    Y + IronBathStructure.MAINTENANCE.y(),
+                    Z + IronBathStructure.MAINTENANCE.z());
+                check(!f.forms(), "Furnace formed without a maintenance hatch");
+                double loaded = f.state()
+                    .temperature();
+                check(loaded > 1500, "Fixture bath is cold");
+                for (int tick = 1; tick <= 50; tick++) f.machine.onPostTick(f.controller, tick);
+                check(
+                    f.state()
+                        .temperature() == loaded,
+                    "Bath cooled before the first structure check");
+                for (int tick = 51; tick <= 150; tick++) f.machine.onPostTick(f.controller, tick);
+                check(
+                    f.state()
+                        .temperature() < loaded,
+                    "Broken furnace never cools");
+            })
+            .succeed();
+    }
+
+    @GameTest(template = "native_fixture", timeoutTicks = 600)
     public static void volumeLimitedInputKeepsExcessInBus(GameTestHelper helper) {
         ClientTest.scenario(helper)
             .server("admit a tank-sized native charge without heating-position limits", () -> {

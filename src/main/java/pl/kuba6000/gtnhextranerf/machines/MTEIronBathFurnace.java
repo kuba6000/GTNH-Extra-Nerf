@@ -367,6 +367,8 @@ public final class MTEIronBathFurnace extends MTEExtendedPowerMultiBlockBase<MTE
     public void onPostTick(IGregTechTileEntity tile, long tick) {
         super.onPostTick(tile, tick);
         if (!tile.isServerSide()) return;
+        // A loaded furnace does not know its structure or hatches yet, so the bath waits instead of cooling
+        if (!mMachine && getmStartUpCheck() > 0) return;
         actualPower = 0;
         double replacedHeatLoss = 0;
         long supply = 0;
