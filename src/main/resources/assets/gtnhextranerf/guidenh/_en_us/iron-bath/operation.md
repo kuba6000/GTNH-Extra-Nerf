@@ -23,6 +23,8 @@ To find your coil bonuses, add <Color color="#FAB387">100 K</Color> per voltage 
 
 These bonuses do not depend on the bath's current temperature or its temperature ceiling.
 
+&nbsp;
+
 ## Coil capacity
 
 Cupronickel holds <Color color="#89DCEB">512 ingots</Color>. Each coil upgrade doubles capacity and raises the ceiling by <Color color="#FAB387">900 K</Color>.
@@ -41,6 +43,8 @@ Metal in the bath and heating queue can fill <Color color="#89DCEB">31/32 of the
 ### Calcite reserve
 
 Cupronickel stores <Color color="#89DCEB">180 binding units</Color>, plus <Color color="#89DCEB">160</Color> per coil upgrade. The input bus supplies 20 units per Calcite Dust. If you switch to lower-tier coils, you keep the stored Calcite, but the bus won't add more until the reserve drops below the new limit.
+
+&nbsp;
 
 ## Where the power goes
 
@@ -83,6 +87,8 @@ With all maintenance fixed, each EU spent heating the bath adds **2.4 heat units
 
 For example, heating 100 molten ingots from 1800 K to 1900 K with basic casings takes about **87,100 EU**, plus the EU spent on heat loss while it warms up. The [overclocks and coil discounts](#scaling-production) apply only to new items from the input bus. If metal freezes in the bath, more power will melt it again faster, but the furnace gets the same heat per EU regardless of coil tier.
 
+&nbsp;
+
 ## Natural carbon loss
 
 Only liquid metal loses carbon, at the rate shown below for each molten ingot. A hotter bath burns carbon faster, but two baths at the same temperature lose the same amount per molten ingot, whatever their tier.
@@ -95,6 +101,8 @@ Only liquid metal loses carbon, at the rate shown below for each molten ingot. A
 | <Color color="#FAB387">Above 2200 K</Color> | &nbsp;<Color color="#CBA6F7">0.004 times sqrt(temperature / 2200)</Color> |
 
 Between the listed temperatures, the rate rises linearly.
+
+&nbsp;
 
 ## Tapping
 
@@ -109,6 +117,8 @@ Each Bath Tapping Hatch covers one of five equal vertical bands, each 20% of the
 | 7 blocks | &nbsp;<Color color="#89DCEB">80-100%</Color> |
 
 If the band contains liquid slag, the hatch pours it first, even if the metal below still has impurities.
+
+&nbsp;
 
 ## Amount and redstone controls
 
@@ -135,6 +145,8 @@ The four redstone modes control when a batch starts and stops:
 - <Color color="#BAC2DE">**Stopped**</Color> cancels the rest of the batch, but you can still drain any fluid already in the hatch.
 
 A screwdriver cycles amounts through <Color color="#89DCEB">1, 16, 144 and the tier maximum</Color>. Sneaking with the screwdriver cycles modes instead, while the GUI lets you pick a mode or enter an exact amount.
+
+&nbsp;
 
 ## Bath Measurement Hatch
 

@@ -19,6 +19,8 @@ navigation:
 
 The bath accepts the metals below as ingots or full dusts, including Magnetic Iron and Magnetic Steel, which count as Iron and Steel.
 
+&nbsp;
+
 ## Reading C/Fe
 
 The controller shows carbon relative to iron:
@@ -27,6 +29,8 @@ The controller shows carbon relative to iron:
 - <Color color="#CBA6F7">100 carbon units</Color> count as one carbon ingot equivalent
 
 For example, 100 Iron Ingots and 1 Coke give <Color color="#CBA6F7">1% C/Fe</Color> before carbon loss. At Steel's reference composition, casting <Color color="#89DCEB">144 mB</Color> removes <Color color="#CBA6F7">1 carbon unit</Color>.
+
+&nbsp;
 
 ## Composition bands
 
@@ -40,6 +44,8 @@ For example, 100 Iron Ingots and 1 Coke give <Color color="#CBA6F7">1% C/Fe</Col
 | Overcarburized Iron | &nbsp;<Color color="#CBA6F7">At least 4.5%</Color> | &nbsp;<Color color="#CBA6F7">4.5</Color> |
 
 Each ingot you tap takes its reference amount of carbon with it. If that differs from the bath's current mix, the metal left behind changes composition, with a smaller change per ingot in a larger bath.
+
+&nbsp;
 
 ## Carbon additives
 
@@ -55,6 +61,8 @@ Use Coal and Charcoal items or full dusts, and registered Coke fuel items.
 
 Carbon additives enter the bath directly from the input bus and don't require melting.
 
+&nbsp;
+
 ## Material reference batches
 
 Each ratio gives **metal ingots : additive items** for the smallest batch you can measure in whole items. If the full batch won't fit, feed it a little at a time.
@@ -68,6 +76,8 @@ Each ratio gives **metal ingots : additive items** for the smallest batch you ca
 | Overcarburized Iron | &nbsp;<Color color="#89DCEB">200 : 9</Color> | &nbsp;<Color color="#89DCEB">160 : 9</Color> | &nbsp;<Color color="#89DCEB">50 : 9</Color> |
 
 NEI shows Calcite and slag amounts.
+
+&nbsp;
 
 ## Calcite and slag
 
@@ -86,6 +96,8 @@ Drain the [slag reserve](operation.md#slag-reserve) to leave room for binding.
 You can feed a whole Calcite Dust even if you only need one binding unit, because the bath keeps the rest for later.
 
 <strong>Metal tapping requires zero unbound impurities.</strong> Keep Calcite stocked and drain slag through a high tap. Cast <Color color="#89DCEB">144 mB</Color> into one Slag Dust in a Fluid Solidifier with circuit <Color color="#89DCEB">1</Color>.
+
+&nbsp;
 
 ## Lowering the carbon content
 

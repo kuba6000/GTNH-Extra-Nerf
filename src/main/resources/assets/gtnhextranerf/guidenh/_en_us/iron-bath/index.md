@@ -29,6 +29,8 @@ The structure is <Color color="#89DCEB">13 blocks wide, 12 high and 7 deep</Colo
 
 Use the preview or StructureLib hints to inspect the shape. All coils must match.
 
+&nbsp;
+
 ## Parts and ports
 
 | Part | &nbsp;Location or purpose |
@@ -47,6 +49,8 @@ Any Steel Machine Casing on the controller platform can be replaced with an inpu
 Start with Cupronickel coils and Steel-Bound Refractory Casings. Wrought Iron-Reinforced Casings reduce heat loss by <Color color="#A6E3A1">50%</Color> for the whole shell, or <Color color="#A6E3A1">25%</Color> for half.
 
 <RecipesFor id="gregtech:gt.blockmachines:32410" />
+
+&nbsp;
 
 ## Example: making Steel
 
