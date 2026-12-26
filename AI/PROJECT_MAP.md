@@ -113,6 +113,10 @@ fence structures and generated energy through the public post-tick API.
 | `.../items/BlightedSoybean.java` | Registered replacement for HarvestCraft soybean crop drops. |
 | `.../items/Tubes.java` | Tube items for every ring material. |
 | `.../materials/MaterialParts.java` | Finds other forms of a material across GregTech, BartWorks and GT++. |
+| `.../nether/` | Nether heat, lava search, coolants and protective suits. |
+| `.../client/NetherHeatOverlay.java` | Heat bar, screen glow and arrival line. |
+| `.../items/MicaArmor.java` | Armor that slows Nether heat. |
+| `.../loader/recipes/MicaArmorRecipes.java` | Mica-Lined armor crafting. |
 | `.../integration/galacticraft/RocketFuelNerf.java` | Fluids that fuel rockets. |
 | `.../loader/recipes/MetalShapingRecipes.java` | Extruder and Fluid Solidifier recipes for metal parts. |
 | `.../loader/recipes/BrittleMaterialRecipes.java` | Materials that cannot be extruded or forged. |

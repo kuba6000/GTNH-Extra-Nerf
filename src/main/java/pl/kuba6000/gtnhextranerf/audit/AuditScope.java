@@ -28,6 +28,9 @@ public enum AuditScope implements AuditDefinition {
     ADD_CASTING_WASTE(AuditExpectation.atLeastModified(900)),
     SLOW_EXTRUDED_PIPES(AuditExpectation.atLeastModified(250)),
     MAKE_MATERIALS_BRITTLE(AuditExpectation.atLeast(47, 0, 60)),
+    ADD_MICA_ARMOR(AuditExpectation.exact()
+        .added(4)
+        .build()),
     REMOVE_CBD_ROCKET_FUEL(Mods.GalacticraftCore::isModLoaded, removed(3)),
     ADD_AUTOMATED_MANASTEEL_ROD(AuditExpectation.exact()
         .added(1)

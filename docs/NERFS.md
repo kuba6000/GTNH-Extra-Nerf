@@ -865,6 +865,39 @@ Magnetic Neodymium and Magnetic Samarium shatter into plain dust. Two brittle ro
 can no longer be hammered into a long rod by hand. To make a magnetic rod, cast a
 plain one and magnetize it in the Polarizer.
 
+## Nether heat
+
+Staying in the Nether fills a heat bar beside the hotbar. A full bar deals half a
+heart of damage every second. This damage ignores armor. The heat stays after
+relogging and resets on death. Outside the Nether, a full bar empties in 2 minutes.
+Creative players are not affected.
+
+Nearby lava fills the bar faster, even through walls. Arrows beside the bar show
+how strong the lava is. Distances are measured from the player's feet. The table
+shows the time to fill an empty bar.
+
+| Complete suit | No lava nearby | Lava within 8 blocks | Within 4 blocks | Within 2 blocks |
+|---|---:|---:|---:|---:|
+| None | 5:00 | 4:00 | 3:20 | 2:30 |
+| Mica-Lined armor | 10:00 | 8:00 | 6:40 | 5:00 |
+| NanoSuit | 40:00 | 32:00 | 26:40 | 20:00 |
+| QuantumSuit | no limit | no limit | no limit | no limit |
+
+Only complete suits protect. The Advanced NanoChestPlate counts as a NanoSuit piece
+and the GraviChestPlate as a QuantumSuit piece. A suit mixed from both works as a
+NanoSuit. Powered suits use 32 EU/t in the Nether, split evenly between the four
+pieces. One discharged piece disables the protection of the whole suit. Hazmat
+suits do not help.
+
+Snowballs, snow blocks, ice and packed ice in the inventory melt to absorb the heat
+of the Nether, weakest first. They do not absorb the additional heat of nearby lava.
+Without a suit, 8 snowballs, 2 snow blocks or 1 ice last one second and 1 packed ice
+lasts two. Mica-Lined armor makes them last twice as long and a NanoSuit eight times.
+A QuantumSuit does not use them.
+
+Each Mica-Lined piece is crafted from its leather counterpart and Mica Insulator
+Sheets. The hood takes 5 sheets, the jacket 8, the pants 7 and the boots 4.
+
 ## Rocket fuel
 
 Cetane-Boosted Diesel no longer fuels rockets. In GTNH it works in Tier 1, Tier 2

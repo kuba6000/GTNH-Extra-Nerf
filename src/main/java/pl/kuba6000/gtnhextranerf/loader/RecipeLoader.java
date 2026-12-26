@@ -16,6 +16,7 @@ import pl.kuba6000.gtnhextranerf.loader.recipes.IntergalacticRecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.IronBathAlloyRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.IronBathMetalProcessingRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.MetalShapingRecipes;
+import pl.kuba6000.gtnhextranerf.loader.recipes.MicaArmorRecipes;
 import pl.kuba6000.gtnhextranerf.loader.recipes.ProgressionRecipeNerf;
 import pl.kuba6000.gtnhextranerf.loader.recipes.SlimeRecipeNerf;
 import pl.kuba6000.gtnhextranerf.machines.AluminiumElectrolysisCell;
@@ -50,6 +51,7 @@ public final class RecipeLoader {
                     .register(new IronBathMetalProcessingRecipes())
                     .register(new MetalShapingRecipes())
                     .register(new BrittleMaterialRecipes())
+                    .register(new MicaArmorRecipes())
                     .run();
         Ae2AssemblyLineRecipes.register();
         refreshCutterDisplay();

@@ -14,6 +14,12 @@ catalog, including exact values and requirements, is
 - Casting rods, long rods, tubes, pipes and gears takes 25% more metal, which returns as dust in a second output slot.
 - Extruding long rods, tubes and pipes takes 1.5 times as long as melting and casting them.
 
+## Nether heat
+
+- The Nether heats players up. A heat bar fills in 5 minutes, then the heat deals half a heart of damage every second and ignores armor. Lava within 8 blocks fills it faster, up to twice as fast.
+- Snowballs, snow blocks, ice and packed ice in the inventory melt to slow the heat down. Outside the Nether, a full bar empties in 2 minutes.
+- New Mica-Lined armor halves the heat. A NanoSuit reduces it to one eighth and a QuantumSuit stops it. Both use 32 EU/t in the Nether.
+
 ## Rocket fuel
 
 - Cetane-Boosted Diesel no longer fuels rockets. Tier 1, Tier 2 and Cargo Rockets need RP-1 Rocket Fuel or better. The Moon Buggy still accepts it.

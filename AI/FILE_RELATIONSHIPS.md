@@ -201,6 +201,7 @@ the following together:
 | `MixinAssemblerRecipeMap` | GregTech recipe maps | `@ModifyArg` | Two Assembler recipe outputs and NEI slots |
 | `MixinSolidifierOutputs` | GregTech machine builder | `@ModifyVariable` | Two Fluid Solidifier item outputs |
 | `MixinSolidifierRecipeMap` | GregTech recipe maps | `@ModifyArg` | Two Fluid Solidifier recipe outputs and NEI slots |
+| `MixinOverheatingArmor` | Forge armor calculation | `@Inject` | Overheating damage ignores special armor |
 | `MixinRocketFuelTooltip` | Galacticraft event handler | `@WrapOperation` | No rocket tier on Cetane-Boosted Diesel containers |
 | `MixinArcaneCraftingRemainders` | Thaumcraft | `@WrapMethod` + `@WrapOperation` | Magicnetized Manasteel Rod crafting remainders and scheduling inventory synchronization |
 | `MixinArcaneTerminalSolegnolia` | Thaumic Energistics | `@WrapOperation` | Preserves Solegnolia in the terminal for the Magicnetized Manasteel Rod recipe |

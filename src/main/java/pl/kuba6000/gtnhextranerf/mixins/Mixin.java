@@ -188,6 +188,8 @@ public enum Mixin implements IMixins {
         .addRequiredMod(TargetedMod.RAILCRAFT)
         .addRequiredMod(TargetedMod.MOBS_INFO)
         .setPhase(LATE)),
+    OverheatingArmor(new MixinBuilder().addCommonMixins("MixinOverheatingArmor")
+        .setPhase(EARLY)),
     CraftingManagerAccessor(new MixinBuilder().addCommonMixins("MixinCraftingManagerAccessor")
         .setPhase(EARLY)),
     RecipeAccessor(new MixinBuilder().addCommonMixins("MixinRecipeAccessor")

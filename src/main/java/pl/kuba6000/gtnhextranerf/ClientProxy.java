@@ -20,6 +20,7 @@ import pl.kuba6000.gtnhextranerf.client.BrainrotTooltips;
 import pl.kuba6000.gtnhextranerf.client.ClientStartupErrors;
 import pl.kuba6000.gtnhextranerf.client.ComponentItemRenderer;
 import pl.kuba6000.gtnhextranerf.client.MainMenuBranding;
+import pl.kuba6000.gtnhextranerf.client.NetherHeatOverlay;
 import pl.kuba6000.gtnhextranerf.client.StartupErrorRequest;
 import pl.kuba6000.gtnhextranerf.client.gui.DrawingExamWidget;
 import pl.kuba6000.gtnhextranerf.client.nei.CertificateRecipeHandler;
@@ -27,6 +28,7 @@ import pl.kuba6000.gtnhextranerf.client.nei.LootAllowancePreview;
 import pl.kuba6000.gtnhextranerf.client.nei.NEIExtraNerfConfig;
 import pl.kuba6000.gtnhextranerf.components.ComponentItem;
 import pl.kuba6000.gtnhextranerf.loader.ComponentLoader;
+import pl.kuba6000.gtnhextranerf.nether.HeatLevel;
 import pl.kuba6000.gtnhextranerf.progression.EnergyHatchCertification;
 import pl.kuba6000.gtnhextranerf.progression.ProgressionTier;
 import pl.kuba6000.gtnhextranerf.progression.exam.CertificationExams;
@@ -57,6 +59,7 @@ public class ClientProxy extends CommonProxy {
         }
         if (Loader.isModLoaded("NotEnoughItems")) MinecraftForge.EVENT_BUS.register(new NEIExtraNerfConfig());
         BrainrotTooltips.register();
+        MinecraftForge.EVENT_BUS.register(NetherHeatOverlay.INSTANCE);
         if (Loader.isModLoaded("custommainmenu")) MinecraftForge.EVENT_BUS.register(new MainMenuBranding());
     }
 
@@ -89,6 +92,11 @@ public class ClientProxy extends CommonProxy {
             context.getClientHandler()
                 .getNetworkManager(),
             remaining);
+    }
+
+    @Override
+    public void receiveNetherHeat(int heat, HeatLevel level) {
+        NetherHeatOverlay.INSTANCE.receive(heat, level);
     }
 
     @Override

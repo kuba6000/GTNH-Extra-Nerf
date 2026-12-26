@@ -24,6 +24,7 @@ import pl.kuba6000.gtnhextranerf.integration.galacticraft.RocketFuelNerf;
 import pl.kuba6000.gtnhextranerf.integration.opencomputers.IronBathMeasurementDriver;
 import pl.kuba6000.gtnhextranerf.items.BlightedSoybean;
 import pl.kuba6000.gtnhextranerf.items.MagicnetizedRods;
+import pl.kuba6000.gtnhextranerf.items.MicaArmor;
 import pl.kuba6000.gtnhextranerf.items.Tubes;
 import pl.kuba6000.gtnhextranerf.loader.ComponentLoader;
 import pl.kuba6000.gtnhextranerf.loader.LootLoader;
@@ -36,6 +37,8 @@ import pl.kuba6000.gtnhextranerf.machines.IronBathFurnace;
 import pl.kuba6000.gtnhextranerf.machines.ProgressionMachineNerf;
 import pl.kuba6000.gtnhextranerf.machines.RawMachineCasings;
 import pl.kuba6000.gtnhextranerf.materials.NerfMaterials;
+import pl.kuba6000.gtnhextranerf.nether.HeatLevel;
+import pl.kuba6000.gtnhextranerf.nether.NetherHeat;
 import pl.kuba6000.gtnhextranerf.progression.CertificationCost;
 import pl.kuba6000.gtnhextranerf.progression.ElectricalSafety;
 import pl.kuba6000.gtnhextranerf.progression.EnergyHatchCertification;
@@ -77,6 +80,8 @@ public class CommonProxy {
         IronBathFurnace.registerBlocks();
         BlightedSoybean.register();
         MagicnetizedRods.register();
+        MicaArmor.register();
+        NetherHeat.register();
         FMLCommonHandler.instance()
             .bus()
             .register(ArcaneWorkbenchSync.INSTANCE);
@@ -238,6 +243,8 @@ public class CommonProxy {
     public void showCertificate(ProgressionTier tier) {}
 
     public void receiveControllerAllowance(int remaining, MessageContext context) {}
+
+    public void receiveNetherHeat(int heat, HeatLevel level) {}
 
     public void openExam(ProgressionTier tier) {}
 

@@ -196,6 +196,21 @@ this mod changes recipes. `RecipeLoader` rebuilds that map after all modules.
 `MetalShapingScenarios` checks exact Titanium and brittle recipes, follows every shaped part of
 every material to its finished form and runs casting and cutting in native machines.
 
+## Nether heat
+
+`NetherHeat` updates each player once per second of server time and stores the heat
+in the entity data. It survives relogging and leaving the End, and resets on death.
+`MixinOverheatingArmor` keeps GraviSuite chestplates from absorbing the damage. `LavaProximity` finds
+the nearest lava. It skips chunk sections without randomly ticking blocks, because
+both lava blocks tick randomly. `Coolant` melts carried items and `NetherSuit`
+selects the protection of the worn armor, independently of GregTech hazard protection.
+Heat values stay divisible by the NanoSuit reduction and the weakest lava bonus.
+
+`NetherHeatSync` sends the heat to its player and `NetherHeatOverlay` draws the bar,
+the glow and the arrival line. `ADD_MICA_ARMOR` requires the four armor recipes.
+`NetherHeatBalanceTest` checks the time limits, `NetherHeatScenarios` compares the lava
+search with a full scan and `NetherHeatClientScenarios` checks the mechanic in game.
+
 ## Rocket fuel
 
 `RocketFuelNerf` removes `nitrofuel` from Galacticraft's `RocketFuels` for the Tier 1,

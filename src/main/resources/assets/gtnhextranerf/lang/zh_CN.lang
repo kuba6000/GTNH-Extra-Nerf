@@ -380,3 +380,13 @@ gtnhextranerf.task.crafting_or_retrieval=合成或持有物品
 
 chat.warptheory.gtnhextranerf.chicken_jockeys=鸡灵来找你了。
 gt.oreprefix.material_tube=%s管材
+
+death.attack.gtnhextranerf.nether_heat=%s被下界慢慢烤熟了
+gtnhextranerf.nether_heat.arrival.0=这里太热了……想待下去，我得带点冰凉的东西……
+gtnhextranerf.nether_heat.arrival.1=连空气都在燃烧。带些冰能让我多撑一会儿……
+gtnhextranerf.nether_heat.arrival.2=这种热度我撑不了多久。我该带点冷的东西……
+item.gtnhextranerf.mica_helmet.name=云母衬里头罩
+item.gtnhextranerf.mica_chestplate.name=云母衬里外套
+item.gtnhextranerf.mica_leggings.name=云母衬里长裤
+item.gtnhextranerf.mica_boots.name=云母衬里靴子
+gtnhextranerf.mica_armor.tooltip=穿齐全套可使下界的热量积累速度减半，冷却剂持续时间翻倍

@@ -523,3 +523,13 @@ gtnhextranerf.electrolysis_cell.tooltip.ports=Any casing beside the controller
 
 chat.warptheory.gtnhextranerf.chicken_jockeys=The poultrygeist has come for you.
 gt.oreprefix.material_tube=%s Tube
+
+death.attack.gtnhextranerf.nether_heat=%s was slow-cooked by the Nether
+gtnhextranerf.nether_heat.arrival.0=It's so hot in here... I need something cold if I want to stay...
+gtnhextranerf.nether_heat.arrival.1=The air itself is burning. Some ice would buy me time...
+gtnhextranerf.nether_heat.arrival.2=I can't stand this heat for long. I should carry something cold...
+item.gtnhextranerf.mica_helmet.name=Mica-Lined Hood
+item.gtnhextranerf.mica_chestplate.name=Mica-Lined Jacket
+item.gtnhextranerf.mica_leggings.name=Mica-Lined Pants
+item.gtnhextranerf.mica_boots.name=Mica-Lined Boots
+gtnhextranerf.mica_armor.tooltip=A full set halves Nether heat gain and doubles coolant duration
