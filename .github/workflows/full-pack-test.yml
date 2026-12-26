@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: GTNewHorizons/Horizon-QA
-          ref: e8b9fb3aeee29180dd25301d0ad6522c5287a603
+          ref: 6b302e95cfb5e0873592b2d634578bc4223a745f
           path: build/horizonqa-framework
           fetch-depth: 0
       - name: Set up Java toolchains
@@ -55,13 +55,13 @@ jobs:
           --framework-source build/horizonqa-framework
           --report-dir build/horizonqa/ci
           --timeout-seconds 2400
-      - name: Run isolated loot, quest and electrolysis cell scenarios
+      - name: Run isolated loot, quest, recipe and electrolysis cell scenarios
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: >-
           xvfb-run -a python3 .github/scripts/run_horizon_tests.py
-          --tests gtnhextranerfquesttests,gtnhextranerfloottests,gtnhextranerfcelltests
+          --tests gtnhextranerfquesttests,gtnhextranerfloottests,gtnhextranerfcelltests,gtnhextranerfrecipes
           --framework-source build/horizonqa-framework
           --report-dir build/horizonqa/isolated
           --timeout-seconds 1200
@@ -77,16 +77,16 @@ jobs:
             build/horizonqa/ci/launch.log
             build/horizonqa/ci/verification.log
             build/horizonqa/ci/artifacts
-            build/horizonqa/ci/game/logs
-            build/horizonqa/ci/game/crash-reports
+            build/horizonqa/ci/diagnostics/logs
+            build/horizonqa/ci/diagnostics/crash-reports
             build/horizonqa/isolated/launch-result.json
             build/horizonqa/isolated/horizonqa-result.json
             build/horizonqa/isolated/TEST-horizonqa.xml
             build/horizonqa/isolated/launch.log
             build/horizonqa/isolated/verification.log
             build/horizonqa/isolated/artifacts
-            build/horizonqa/isolated/game/logs
-            build/horizonqa/isolated/game/crash-reports
+            build/horizonqa/isolated/diagnostics/logs
+            build/horizonqa/isolated/diagnostics/crash-reports
           retention-days: 14
 
   full-pack-server:

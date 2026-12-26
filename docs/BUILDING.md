@@ -141,7 +141,7 @@ python .github/scripts/run_horizon_tests.py --tests gtnhextranerftests:NativeSce
 python .github/scripts/run_horizon_tests.py --tests gtnhextranerftests:ArcaneWorkbenchScenarios
 ```
 
-The runner builds the pinned framework from Horizon-QA PR 263, creates a scratch
+The runner builds the pinned framework from Horizon-QA, creates a scratch
 world, executes the selected scenarios, verifies JSON/JUnit reports and ends its
 own client. It retains evidence under `build/horizonqa`. Use `--report-dir` with a
 new directory to choose another location and `--timeout-seconds` for a deadline.

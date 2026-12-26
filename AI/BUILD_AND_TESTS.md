@@ -69,8 +69,8 @@ Run the full client suite from the repository root:
 python .github/scripts/run_horizon_tests.py
 ```
 
-The launcher pins Horizon-QA PR 263 at
-`ad5adb0f8ccede91de4b5da2db50fc0534a4250c`. It builds the framework and portable
+The launcher pins Horizon-QA at
+`6b302e95cfb5e0873592b2d634578bc4223a745f`. It builds the framework and portable
 tools once in the Gradle dependency cache. A source checkout at the pinned
 revision may be supplied with `--framework-source`. The upstream supervisor
 owns process lifetimes, deadlines, classpath snapshots and JSON/JUnit
@@ -136,9 +136,10 @@ The `horizonQaIntegration` build property includes fixture sources and their
 resources. HQA is an explicit test dependency. Normal builds package the
 production mod. `runFullPack` remains the command for manual gameplay.
 
-For automated full-pack runs, preparation copies the assembled pack into the
-supervisor-owned game directory before launching it. Test saves, options,
-logs and the overlaid mod JAR belong to that invocation.
+GTNHGradle prepares the pack directly in the game directory supplied by HQA.
+The launcher supplies the production HQA JAR with `--runtime-mod`. Pass
+`--runtime-mod <sdkRoot>/horizonqa.jar` when invoking the supervisor directly.
+Test saves, options, logs and the overlaid mod JAR belong to that invocation.
 The integration isolates both `runFullPack` and `runFullPackServer` launches.
 The recipe-only selector
 `gtnhextranerfrecipes:BrainrotterIntegrationTests.compilation` can run through

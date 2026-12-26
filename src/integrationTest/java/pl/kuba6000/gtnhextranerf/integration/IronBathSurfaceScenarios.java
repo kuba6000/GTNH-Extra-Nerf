@@ -85,8 +85,7 @@ public final class IronBathSurfaceScenarios {
                 mc.thePlayer.rotationYaw = mc.thePlayer.prevRotationYaw = 0;
                 mc.thePlayer.rotationPitch = mc.thePlayer.prevRotationPitch = 90;
             });
-        scenario.serverSequence()
-            .thenIdle(15);
+        scenario.waitTicks(15);
         scenario.capture("surface-liquid-metal");
         for (int count : new int[] { 1, 16, 64 }) {
             SurfaceProfile[] profile = new SurfaceProfile[1];
@@ -122,8 +121,7 @@ public final class IronBathSurfaceScenarios {
                 "frozen contents retain their height and queued metal stays outside",
                 client -> assertSurface(expected[0], IronProduct.SLAG, false))
             .capture("surface-frozen-slag");
-        scenario.serverSequence()
-            .thenIdle(40);
+        scenario.waitTicks(40);
         scenario.capture("surface-frozen-slag-later")
             .client(
                 "retain raw CPU, GPU and allocation measurements",

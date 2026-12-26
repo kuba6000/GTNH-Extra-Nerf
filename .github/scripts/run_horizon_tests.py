@@ -11,12 +11,26 @@ import uuid
 import zipfile
 
 
-REVISION = "e8b9fb3aeee29180dd25301d0ad6522c5287a603"
+REVISION = "6b302e95cfb5e0873592b2d634578bc4223a745f"
 REPOSITORY = "https://github.com/GTNewHorizons/Horizon-QA.git"
 
 
+PROCESS_OPTIONS = {
+    "stdin": subprocess.DEVNULL,
+    "creationflags": subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+}
+
+
 def run(command, cwd, timeout=600):
-    subprocess.run(command, cwd=cwd, check=True, timeout=timeout)
+    subprocess.run(command, cwd=cwd, check=True, timeout=timeout, **PROCESS_OPTIONS)
+
+
+def gradle_command(root):
+    if os.name != "nt":
+        return [str(root / "gradlew")]
+    java_home = os.environ.get("JAVA_HOME")
+    java = str(Path(java_home) / "bin/java.exe") if java_home else "java.exe"
+    return [java, "-cp", str(root / "gradle/wrapper/gradle-wrapper.jar"), "org.gradle.wrapper.GradleWrapperMain"]
 
 
 def prepare_framework(source=None):
@@ -26,26 +40,22 @@ def prepare_framework(source=None):
     if marker.is_file():
         metadata = json.loads(marker.read_text(encoding="utf-8"))
         if metadata["revision"] != REVISION:
-            raise RuntimeError("Horizon-QA cache revision differs from the pinned PR")
-        for name in ("horizonqa.jar", "horizonqa-dev.jar", "tools/scripts/client-tests/build.gradle"):
-            if not (cache / name).is_file():
-                raise RuntimeError("Incomplete Horizon-QA cache: " + str(cache / name))
-        return cache
+            raise RuntimeError("Horizon-QA cache revision differs from the pinned revision")
+        return resolve_sdk(cache)
     cache.mkdir(parents=True, exist_ok=True)
     if source is None:
         source = cache / "source"
         if not source.exists():
-            run(["git", "clone", "--filter=blob:none", "--single-branch", "--branch",
-                 "manual-laboratories", REPOSITORY, str(source)], cache)
+            run(["git", "clone", "--filter=blob:none", "--no-checkout", REPOSITORY, str(source)], cache)
+        run(["git", "fetch", "origin", REVISION], source)
         run(["git", "checkout", "--detach", REVISION], source)
     source = source.resolve()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
     if revision != REVISION:
-        raise RuntimeError("Horizon-QA source must be at PR revision " + REVISION)
+        raise RuntimeError("Horizon-QA source must be at revision " + REVISION)
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=source, text=True).strip():
         raise RuntimeError("Horizon-QA source contains tracked changes")
-    wrapper = str(source / ("gradlew.bat" if os.name == "nt" else "gradlew"))
-    run([wrapper, ":jar", ":reobfJar", ":hqaTools", "--console=plain", "--no-daemon"], source)
+    run(gradle_command(source) + [":jar", ":reobfJar", ":hqaTools", "--console=plain", "--no-daemon"], source)
     libraries = source / "build" / "libs"
     artifacts = {}
     for destination, pattern in (("horizonqa-dev.jar", "*-dev.jar"), ("tools.zip", "*-tools.zip")):
@@ -62,16 +72,15 @@ def prepare_framework(source=None):
             if not target.is_relative_to((cache / "tools").resolve()):
                 raise RuntimeError("Unsafe path in Horizon-QA tools archive")
         archive.extractall(cache / "tools")
+    resolve_sdk(cache)
     marker.write_text(json.dumps({"revision": REVISION}, indent=2) + "\n", encoding="utf-8")
     return cache
 
 
 def resolve_sdk(path):
     path = path.resolve()
-    metadata = json.loads((path / "sdk.json").read_text(encoding="utf-8"))
-    if metadata["profile"] != "automation":
-        raise RuntimeError("Client tests require the automation SDK profile")
-    for name in (metadata["devJar"], metadata["runtimeJar"], "tools/scripts/client-tests/build.gradle"):
+    for name in ("horizonqa-dev.jar", "horizonqa.jar", "tools/scripts/client-tests/build.gradle",
+                 "tools/scripts/client-test-isolation.init.gradle", "tools/tools/verify-client-reports.py"):
         if not (path / name).is_file():
             raise RuntimeError("Missing Horizon-QA SDK file: " + name)
     return path
@@ -100,15 +109,17 @@ def main():
         print(framework)
         return 0
     print("Horizon-QA reports: " + str(report), flush=True)
-    wrapper = str(root / ("gradlew.bat" if os.name == "nt" else "gradlew"))
     selector = args.tests or ("gtnhextranerfdevtests" if args.client_task == ":runClient" else "gtnhextranerftests")
-    command = [wrapper, "-p", str(framework / "tools/scripts/client-tests"), "runClientTests",
+    command = [*gradle_command(root), "-p", str(framework / "tools/scripts/client-tests"), "runClientTests",
                "--project-root", str(root), "--client-task", args.client_task, "--tests", selector,
                "--report-dir", str(report), "--timeout-seconds", str(args.timeout_seconds),
                "--python", sys.executable,
                "--gradle-argument=-PhorizonQaIntegration=true",
                "--gradle-argument=-PhorizonQaHome=" + str(framework), "--console=plain", "--no-daemon"]
-    completed = subprocess.run(command, cwd=root, timeout=args.timeout_seconds + 120, check=False)
+    if args.client_task == ":runFullPack":
+        command.extend(["--runtime-mod", str(framework / "horizonqa.jar")])
+    completed = subprocess.run(command, cwd=root, timeout=args.timeout_seconds + 120, check=False,
+                               **PROCESS_OPTIONS)
     result = report / "launch-result.json"
     if not result.is_file():
         print("Missing Horizon-QA launcher result: " + str(result), file=sys.stderr)

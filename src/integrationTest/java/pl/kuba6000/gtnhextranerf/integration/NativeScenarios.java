@@ -6,7 +6,7 @@ import net.minecraft.server.MinecraftServer;
 import com.gtnewhorizons.horizonqa.api.GameTestHelper;
 import com.gtnewhorizons.horizonqa.api.annotation.GameTest;
 import com.gtnewhorizons.horizonqa.api.annotation.GameTestHolder;
-import com.gtnewhorizons.horizonqa.client.ClientTestRuntime;
+import com.gtnewhorizons.horizonqa.api.client.ClientTest;
 
 import pl.kuba6000.gtnhextranerf.progression.MachineProgression;
 import pl.kuba6000.gtnhextranerf.progression.ProgressionData;
@@ -317,10 +317,9 @@ public final class NativeScenarios {
     }
 
     static void scenario(GameTestHelper helper, String name, boolean powered, Fixture fixture) {
-        ClientTestRuntime.setMobsEnabled(true);
-        helper.afterTest(() -> ClientTestRuntime.setMobsEnabled(false));
-        helper.startSequence()
-            .thenExecute(name, () -> {
+        ClientTest.scenario(helper)
+            .mobs(true)
+            .server(name, () -> {
                 ProgressionData data = (ProgressionData) helper.getWorld().mapStorage
                     .loadData(ProgressionData.class, ProgressionData.NAME);
                 if (data == null) {
@@ -343,7 +342,7 @@ public final class NativeScenarios {
                     data.markDirty();
                 }
             })
-            .thenSucceed();
+            .succeed();
     }
 
     @FunctionalInterface

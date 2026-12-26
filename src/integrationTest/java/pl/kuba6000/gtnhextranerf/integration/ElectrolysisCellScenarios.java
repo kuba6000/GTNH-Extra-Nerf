@@ -364,8 +364,7 @@ public final class ElectrolysisCellScenarios {
                 f.show(360, 180, 1300, 3000);
             })
             .awaitClient("the molten surface synchronizes", client -> assertSurface(fixture[0]));
-        scenario.serverSequence()
-            .thenIdle(100);
+        scenario.waitTicks(100);
         scenario.capture("cell-surface-molten");
         for (int count : new int[] { 1, 16, 64 }) {
             IronBathSurfaceScenarios.SurfaceProfile[] profile = new IronBathSurfaceScenarios.SurfaceProfile[1];

@@ -1559,8 +1559,7 @@ public final class IronBathScenarios {
                     fixture[0].machine.checkStructure(true, fixture[0].controller),
                     "Reloaded tap did not rejoin the furnace");
             });
-        scenario.serverSequence()
-            .thenIdle(10);
+        scenario.waitTicks(10);
         scenario.server("held high signal must not become another rising edge", () -> {
             check(restoredTap[0].getFluidAmount() == 0, "Reloaded HIGH signal extracted a duplicate sample");
             check(
@@ -1569,8 +1568,7 @@ public final class IronBathScenarios {
                 "Reloaded HIGH signal removed more metal");
             fixture[0].powerMetalTap(false);
         });
-        scenario.serverSequence()
-            .thenIdle(5);
+        scenario.waitTicks(5);
         scenario.server("a fresh low-to-high transition requests the next sample", () -> {
             check(restoredTap[0].getFluidAmount() == 0, "LOW signal extracted metal");
             fixture[0].powerMetalTap(true);
@@ -1815,8 +1813,7 @@ public final class IronBathScenarios {
                         == 1,
                     "Upper outlet did not extract one mB of Slag");
             });
-        scenario.serverSequence()
-            .thenIdle(5);
+        scenario.waitTicks(5);
         scenario.server("held signal does not repeat a rising-edge discharge", () -> {
             check(
                 fluid(
@@ -1835,8 +1832,7 @@ public final class IronBathScenarios {
                     fluid(fixture[0].metalTap, Materials.Steel.getMolten(1)) == 1,
                     "Bottom outlet did not extract one mB of Steel");
             });
-        scenario.serverSequence()
-            .thenIdle(5);
+        scenario.waitTicks(5);
         scenario.server("keep the Steel pulse stable and enable continuous discharge", () -> {
             check(fluid(fixture[0].metalTap, Materials.Steel.getMolten(1)) == 1, "Held lower signal repeated a pulse");
             fixture[0].powerMetalTap(false);
@@ -2001,8 +1997,7 @@ public final class IronBathScenarios {
             .awaitScreen(GuiContainerWrapper.class)
             .click(blankScreenCorner())
             .capture("controller-frozen");
-        scenario.serverSequence()
-            .thenIdle(20);
+        scenario.waitTicks(20);
         scenario
             .server(
                 "frozen contents retain both resident layers over native ticks",
@@ -2098,8 +2093,7 @@ public final class IronBathScenarios {
                 mc.thePlayer.rotationYaw = mc.thePlayer.prevRotationYaw = yaw;
                 mc.thePlayer.rotationPitch = mc.thePlayer.prevRotationPitch = pitch;
             });
-        scenario.serverSequence()
-            .thenIdle(15);
+        scenario.waitTicks(15);
         scenario.capture(name);
     }
 

@@ -313,9 +313,10 @@ also checks Forge's deobfuscated-environment flag.
 ## Horizon-QA execution
 
 `.github/scripts/run_horizon_tests.py` pins and prepares the framework from
-Horizon-QA PR 263, then invokes its portable supervisor. The supervisor passes
+Horizon-QA, then invokes its portable supervisor. The supervisor passes
 `horizonQaIntegration` and `horizonQaHome` to `gradle/horizon-tests.gradle`.
-That build script includes fixtures and prepares the invocation-owned full pack.
+That build script includes fixtures. HQA supplies the run directory and runtime
+mod to GTNHGradle, which assembles the pack directly in that directory.
 
 `IntegrationFixtures` registers test OreDictionary alternatives during pre-init.
 `NativeScenarios` invokes native recipe, machine, loot and telemetry checks after

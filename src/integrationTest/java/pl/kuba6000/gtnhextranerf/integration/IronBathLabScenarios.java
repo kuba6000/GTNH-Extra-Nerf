@@ -815,8 +815,7 @@ public final class IronBathLabScenarios {
             metalBefore[0] = bath.metalMb() + bath.pendingMetalMb();
             started[0] = world.getTotalWorldTime();
         });
-        scenario.serverSequence()
-            .thenIdle(20);
+        scenario.waitTicks(20);
         scenario.server(
             "deliver one Steel sample to its filtered chamber",
             () -> check(
@@ -1591,8 +1590,7 @@ public final class IronBathLabScenarios {
                 mc.thePlayer.rotationYaw = mc.thePlayer.prevRotationYaw = yaw;
                 mc.thePlayer.rotationPitch = mc.thePlayer.prevRotationPitch = pitch;
             });
-        scenario.serverSequence()
-            .thenIdle(15);
+        scenario.waitTicks(15);
         scenario.capture(name);
     }
 
@@ -1681,8 +1679,7 @@ public final class IronBathLabScenarios {
                         .currentProduct() == product,
                     "Composition render fixture has the wrong product");
             });
-            scenario.serverSequence()
-                .thenIdle(20);
+            scenario.waitTicks(20);
             scenario.click(blankCorner())
                 .capture(
                     "controller-band-" + product.name()
@@ -1690,8 +1687,7 @@ public final class IronBathLabScenarios {
         }
         scenario
             .server("restore molten contents for their tooltip", () -> stations[0].machine.loadNBTData(original[0]));
-        scenario.serverSequence()
-            .thenIdle(20);
+        scenario.waitTicks(20);
         ClientTarget contents = ClientTarget.of("bath contents tooltip", window -> {
             window.screen(GuiContainerWrapper.class);
             IWidget widget = chargeWidget("bathContents");
@@ -1699,8 +1695,7 @@ public final class IronBathLabScenarios {
             return new ClickTarget(widget, new Rectangle(widget.getArea()), widget::isEnabled);
         });
         scenario.click(contents);
-        scenario.serverSequence()
-            .thenIdle(20);
+        scenario.waitTicks(20);
         scenario.capture("controller-contents-molten")
             .server("show partially molten contents", () -> {
                 NBTTagCompound sample = (NBTTagCompound) original[0].copy();
@@ -1712,8 +1707,7 @@ public final class IronBathLabScenarios {
                     state.liquidMetalMb() > 0 && state.liquidMetalMb() < state.metalMb(),
                     "Partial-melting render fixture has the wrong phase");
             });
-        scenario.serverSequence()
-            .thenIdle(20);
+        scenario.waitTicks(20);
         scenario.capture("controller-contents-partial")
             .server("restore the manual laboratory bath", () -> stations[0].machine.loadNBTData(original[0]));
     }

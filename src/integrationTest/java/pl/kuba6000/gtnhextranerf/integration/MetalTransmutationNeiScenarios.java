@@ -43,8 +43,7 @@ public final class MetalTransmutationNeiScenarios {
             })
             .awaitClient("NEI displays the current alchemy recipes", client -> verifyNei());
         // Let first-world rendering finish before HQA's short client teardown budget starts.
-        scenario.serverSequence()
-            .thenIdle(200);
+        scenario.waitTicks(200);
         scenario.client("wait for the client thread", client -> {})
             .succeed();
     }
