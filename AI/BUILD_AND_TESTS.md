@@ -410,3 +410,24 @@ an empty controller with a hot, occupied maximum-coil controller at the same
 window size and GUI scale. Its artifacts include both screenshots and
 `controller-rendering-profile.json` with separate CPU time, GPU timer queries
 and allocated bytes. The report records scope and measurement limits.
+
+## Nether heat and metal shaping scenarios
+
+`gtnhextranerfmultiplayertests:NetherHeatMultiplayerScenarios.everyPlayerHasTheirOwnHeat`
+needs a dedicated server and two clients. Run it with the Horizon-QA
+`runMultiplayerTests` supervisor, `--server-task :runFullPackServer`,
+`--prepare-client-task :prepareFullPackClientLaunch`, `--players Alice,Bob`,
+`--accept-eula` and the `horizonQaIntegration` and `horizonQaHome` properties.
+It checks separate heating, damage, armor, cooling, saving and death for both
+players. It waits for AngerMod's spawn protection to end before checking damage.
+`NetherHeatClientActions` holds the client half and `IntegrationFixtures` registers it.
+
+`gtnhextranerfheatbench:NetherHeatBenchmark.measure` logs lava search times on
+generated terrain as `HEATBENCH` lines.
+`gtnhextranerfmetallab:MetalShapingLab.workshopRunsAsLabelled` builds the
+Extruder and Fluid Solidifier workshop and checks that every machine works.
+No CI job selects these scenarios.
+
+`gtnhextranerfheatlab:NetherHeatLab.prepare` and
+`gtnhextranerfmetallab:MetalShapingLab.prepare` open the manual laboratories
+through `horizonqa.manualSession`.
